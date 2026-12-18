@@ -1,0 +1,5 @@
+{
+  "layout": "post.njk",
+  "kind": "update",
+  "permalink": "/updates/{{ page.fileSlug }}/"
+}

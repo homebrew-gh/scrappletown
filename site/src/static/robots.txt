@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scrappletown.com/sitemap.xml

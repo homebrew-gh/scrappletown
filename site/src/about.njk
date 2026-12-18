@@ -1,0 +1,60 @@
+---
+layout: base.njk
+title: About
+description: About Sam, builder of self-hosted, privacy-first software.
+permalink: /about/
+---
+<div class="wrap narrow about">
+  <header class="page-head">
+    <h1>About</h1>
+    {%- for para in about.intro %}
+    <p{% if loop.first %} class="lede"{% endif %}>{{ para }}</p>
+    {%- endfor %}
+  </header>
+
+  <section>
+    <h2>Get in touch</h2>
+    <ul class="contact">
+      {%- if site.links.email %}<li>Email: <a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a></li>{% endif %}
+      {%- if site.links.nostr %}<li>Nostr: <a href="{{ site.links.nostr }}">{{ site.links.nostr | replace("https://", "") }}</a></li>{% endif %}
+      {%- if site.links.github %}<li>GitHub: <a href="{{ site.links.github }}">{{ site.links.github | replace("https://", "") }}</a></li>{% endif %}
+      {%- if about.location %}<li>{{ about.location }}</li>{% endif %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <dl class="skills">
+      {%- for s in about.skills %}
+      <div><dt>{{ s.area }}</dt><dd>{{ s.items | join(", ") }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  {%- if about.experience.length %}
+  <section>
+    <h2>Experience</h2>
+    {%- for job in about.experience %}
+    <div class="entry">
+      <h3>{{ job.role }}, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</h3>
+      <p class="when">{{ job.start }} to {{ job.end or "present" }}</p>
+      {%- if job.points.length %}<ul>{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if about.education.length %}
+  <section>
+    <h2>Education</h2>
+    {%- for e in about.education %}
+    <div class="entry"><h3>{{ e.title }}</h3><p class="when">{{ e.org }}{% if e.year %}, {{ e.year }}{% endif %}</p></div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  <section>
+    <h2>This site</h2>
+    <p>Built with <a href="https://www.11ty.dev">Eleventy</a>, served by GitHub Pages, no trackers or cookies. See <a href="/projects/">everything I'm working on</a>.</p>
+  </section>
+</div>

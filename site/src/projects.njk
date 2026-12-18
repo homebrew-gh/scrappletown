@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: Projects
+description: Everything Sam is building, by category.
+permalink: /projects/
+---
+<div class="wrap">
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="lede">Everything I'm building, by category. All open source, and most of it runs on a server you own.</p>
+  </header>
+  {%- for g in groups %}
+  {%- set items = collections.projects | where("group", g.id) %}
+  {%- if items.length %}
+  <section class="section" id="{{ g.id }}">
+    <div class="section-head">
+      <h2><a href="/{{ g.id }}/">{{ g.title }}</a></h2>
+    </div>
+    <p class="group-blurb">{{ g.blurb }}</p>
+    <div class="grid">
+      {%- for p in items %}
+      {% include "project-card.njk" %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div>

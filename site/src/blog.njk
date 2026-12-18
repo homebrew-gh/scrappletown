@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Blog
+description: Posts and updates from Sam on building self-hosted, open-source software.
+permalink: /blog/
+---
+<div class="wrap narrow">
+  <header class="page-head">
+    <h1>Blog</h1>
+    <p class="lede">Every post and update, newest first. Follow along with the <a href="/feed.xml">Atom feed</a>.</p>
+  </header>
+  {%- for item in collections.stream %}
+  {% include "stream-item.njk" %}
+  {%- else %}
+  <p>Nothing yet.</p>
+  {%- endfor %}
+</div>

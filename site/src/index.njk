@@ -1,0 +1,48 @@
+---
+layout: base.njk
+title: Scrappletown
+---
+<section class="intro">
+  <div class="wrap">
+    <h1>Hi, I'm {{ site.author }}. I build open-source software that keeps your life's records on hardware you own.</h1>
+    <p class="lede">Health, money, flights, home and memories, in apps that run on your own server and sign you in with your Nostr key. Here's what I'm working on and what's new.</p>
+  </div>
+</section>
+
+<div class="wrap home-cols">
+  <section class="feed" aria-labelledby="latest">
+    <div class="section-head">
+      <h2 id="latest">Latest</h2>
+      <a href="/feed.xml">Feed</a>
+    </div>
+    {%- for item in collections.stream | head(10) %}
+    {% include "stream-item.njk" %}
+    {%- endfor %}
+    {%- if collections.stream.length > 10 %}<p><a href="/blog/">Older posts and updates →</a></p>{% endif %}
+  </section>
+
+  <aside class="working-on" aria-labelledby="working">
+    <div class="section-head">
+      <h2 id="working">Working on</h2>
+      <a href="/projects/">All</a>
+    </div>
+    {%- for g in groups %}
+    {%- set items = collections.projects | where("group", g.id) %}
+    {%- if items.length %}
+    <section class="wo-group">
+      <h3><a href="/{{ g.id }}/">{{ g.title }}</a></h3>
+      <ul>
+        {%- for p in items %}
+        <li>
+          <a href="{{ p.url }}">{{ p.data.title }}</a>
+          <span class="wo-status">{{ p.data.status }}</span>
+          <span class="wo-tagline">{{ p.data.tagline }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+    <p class="wo-more"><a href="/suite/">How the apps fit together →</a></p>
+  </aside>
+</div>

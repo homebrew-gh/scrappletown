@@ -1,0 +1,110 @@
+# scrappletown.com
+
+Source for <https://scrappletown.com>: what I'm working on, by category, with a feed of posts and updates. Built with
+[Eleventy](https://www.11ty.dev) into plain static files and served by GitHub Pages.
+See [`PLAN.md`](PLAN.md) for what the site is for and what's next.
+
+## Run it locally
+
+```sh
+cd site
+npm install
+npm start          # http://localhost:8080, rebuilds as you edit, shows drafts
+npm run check      # production build + broken-link check (what CI runs)
+```
+
+## Where things live
+
+| To change | Edit |
+|---|---|
+| Name, tagline, GitHub / Nostr / email links | `src/_data/site.js` |
+| A project | `src/projects/<slug>.md` (front matter for the card, body for its page) |
+| Categories (Health, Finance, …), their order and blurbs; each gets a page and a nav link | `src/_data/groups.js` |
+| About page (intro, skills, optional experience and education) | `src/_data/about.js` |
+| Home page | `src/index.njk` |
+| Look and feel | `src/assets/site.css` |
+| Files copied as-is to the site root (`CNAME`, `robots.txt`) | `src/static/` |
+
+### Add a project
+
+Copy any file in `src/projects/` and change the front matter:
+
+```yaml
+title: YesChef
+tagline: One line for the card.
+group: health           # a category id from src/_data/groups.js
+order: 10               # lower comes first
+featured: true          # also show it on the home page
+status: Released
+platforms: [Android]
+stack: [Kotlin, Jetpack Compose]
+license: MIT
+repo: https://github.com/…
+releases: https://github.com/…/releases/latest   # optional
+website: https://…                                # optional, with websiteLabel
+image: /assets/img/….png                          # optional screenshot, with imageAlt
+```
+
+Leave out `repo` for projects whose source isn't public yet.
+
+### Post a short update
+
+Updates show in full on the home page feed. Add `src/updates/YYYY-MM-DD-slug.md`:
+
+```markdown
+---
+title: YesChef 1.4 is out
+projects: [yeschef]     # optional: also show it under News on these project pages
+---
+
+A sentence or two, Markdown allowed.
+```
+
+### Write a post
+
+Add `src/blog/YYYY-MM-DD-slug.md`:
+
+```markdown
+---
+title: The post title
+summary: One line for the blog list.
+---
+
+Markdown here.
+```
+
+The date comes from the file name, and the address is `/blog/slug/`. Posts show as a title and
+summary in the feed. `projects: [slug, …]` works here too. Add `draft: true` to keep
+a post off the published site; `npm start` still shows it so you can preview.
+
+## Publishing
+
+`.github/workflows/site.yml` builds `site/` on every push to `main` that touches it and deploys
+to GitHub Pages. Pull requests get the build and link check only.
+
+One-time setup:
+
+1. **Make Pages available to the repo.** GitHub Pages needs a public repository on the free
+   plan (private repos need GitHub Pro or a paid org). Either make this repo public, or move
+   `site/` and the workflow into a new public repo such as `homebrew-gh/scrappletown.com`
+   (put the contents of `site/` at its root and drop `working-directory` and the `site/`
+   prefixes from the workflow).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Settings → Pages → Custom domain:** `scrappletown.com`, then tick **Enforce HTTPS** once
+   the certificate is issued (can take up to an hour).
+4. **DNS at your registrar:**
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `homebrew-gh.github.io` |
+
+5. **Recommended:** verify the domain for your account (GitHub → Settings → Pages → Add a
+   domain) so nobody else can claim it for their own Pages site.
