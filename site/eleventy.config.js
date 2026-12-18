@@ -1,9 +1,18 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
-import site from "./src/_data/site.js";
+import { readFileSync } from "node:fs";
+
+const site = JSON.parse(readFileSync("./src/_data/site.json", "utf8"));
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  // The editor at /admin/: its page and settings, plus Sveltia CMS itself (no source maps).
+  eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.ignores.add("src/admin/**");
+  eleventyConfig.addPassthroughCopy(
+    { "node_modules/@sveltia/cms/dist": "admin/cms" },
+    { filter: ["**/*.js", "!**/*.map", "!sveltia-cms-sw.js", "!sveltia-cms.mjs"] },
+  );
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   // Posts with `draft: true` are built by `npm start` (so you can preview them) but left out

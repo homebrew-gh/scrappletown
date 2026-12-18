@@ -1,0 +1,179 @@
+# Settings for the editor at scrappletown.com/admin (Sveltia CMS: https://sveltiacms.app/docs).
+# Saving in the editor commits to GitHub, and the Site workflow publishes the change in about a minute.
+# If the repo is renamed, change `repo`. If site/ moves, change every path below.
+
+backend:
+  name: github
+  repo: homebrew-gh/scrappletown
+  branch: main
+  commit_messages:
+    create: "Site: add {{collection}} “{{slug}}”"
+    update: "Site: update {{collection}} “{{slug}}”"
+    delete: "Site: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Site: upload “{{path}}”"
+    deleteMedia: "Site: delete “{{path}}”"
+
+site_url: https://scrappletown.com
+display_url: https://scrappletown.com
+logo:
+  src: /assets/icon.svg
+
+media_folder: site/src/assets/img/uploads
+public_folder: /assets/img/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: updates
+    label: Updates
+    label_singular: Update
+    description: Short news for the home page feed, shown in full.
+    folder: site/src/updates
+    extension: md
+    format: frontmatter
+    create: true
+    path: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "updates/{{slug}}/"
+    sortable_fields: [title]
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Title, widget: string, hint: "A short headline, like “YesChef 1.4 is out”." }
+      - name: projects
+        label: About these projects
+        widget: relation
+        collection: projects
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: Also shows this update under News on those project pages.
+      - { name: body, label: Update, widget: markdown }
+
+  - name: posts
+    label: Blog posts
+    label_singular: Post
+    description: Longer write-ups. The feed shows the title and summary.
+    folder: site/src/blog
+    extension: md
+    format: frontmatter
+    create: true
+    path: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "blog/{{slug}}/"
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary, widget: string, hint: One line for the feed and the blog list. }
+      - { name: draft, label: Draft (not published yet), widget: boolean, default: false, required: false }
+      - name: projects
+        label: About these projects
+        widget: relation
+        collection: projects
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - { name: body, label: Post, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: site/src/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.title}}"
+    preview_path: "projects/{{slug}}/"
+    summary: "{{title}} · {{group}}"
+    fields:
+      - { name: title, label: Name, widget: string }
+      - { name: fullName, label: Full name, widget: string, required: false, hint: Only if the name is an abbreviation. }
+      - { name: tagline, label: Tagline, widget: string, hint: One line for the cards. }
+      - name: group
+        label: Category
+        widget: select
+        options:
+          - { label: Health, value: health }
+          - { label: Finance, value: finance }
+          - { label: Aviation, value: aviation }
+          - { label: Home, value: home }
+          - { label: Memories, value: memories }
+      - { name: order, label: Order, widget: number, value_type: int, default: 50, hint: Lower comes first within its category. }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: status, label: Status, widget: string, hint: "Released, In development, Planning, Coming soon…" }
+      - { name: platforms, label: Runs on, widget: list, required: false }
+      - { name: stack, label: Built with, widget: list, required: false }
+      - { name: license, label: License, widget: string, required: false }
+      - { name: repo, label: Source code URL, widget: string, required: false, hint: Leave empty while the source isn't public. }
+      - { name: releases, label: Latest release URL, widget: string, required: false }
+      - { name: website, label: Website URL, widget: string, required: false }
+      - { name: websiteLabel, label: Website link text, widget: string, required: false }
+      - { name: image, label: Screenshot, widget: image, required: false }
+      - { name: imageAlt, label: Screenshot description, widget: string, required: false }
+      - { name: body, label: Write-up, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Name and links
+        file: site/src/_data/site.json
+        fields:
+          - { name: title, label: Site name, widget: string }
+          - { name: description, label: Description, widget: string, hint: Used by search engines and link previews. }
+          - { name: url, label: Address, widget: string }
+          - { name: author, label: Your name, widget: string }
+          - name: links
+            label: Links
+            widget: object
+            fields:
+              - { name: github, label: GitHub URL, widget: string, required: false }
+              - { name: nostr, label: Nostr profile URL, widget: string, required: false, hint: "e.g. https://njump.me/npub1…" }
+              - { name: email, label: Email address, widget: string, required: false }
+      - name: groups
+        label: Categories
+        file: site/src/_data/groups.json
+        fields:
+          - name: categories
+            label: Categories
+            widget: list
+            root: true
+            hint: The id is part of the address (/health/) and what projects use as their category.
+            fields:
+              - { name: id, label: Id, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: blurb, label: Description, widget: text }
+      - name: about
+        label: About page
+        file: site/src/_data/about.json
+        fields:
+          - { name: intro, label: Intro paragraphs, widget: list, field: { name: paragraph, label: Paragraph, widget: text } }
+          - { name: location, label: Location, widget: string, required: false }
+          - name: skills
+            label: What I work with
+            widget: list
+            fields:
+              - { name: area, label: Area, widget: string }
+              - { name: items, label: Items, widget: list }
+          - name: experience
+            label: Experience (optional)
+            widget: list
+            required: false
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: org, label: Organization, widget: string }
+              - { name: url, label: Organization URL, widget: string, required: false }
+              - { name: start, label: Start, widget: string }
+              - { name: end, label: End (empty for current), widget: string, required: false }
+              - { name: points, label: Highlights, widget: list, required: false }
+          - name: education
+            label: Education (optional)
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: School, widget: string }
+              - { name: year, label: Year, widget: string, required: false }
