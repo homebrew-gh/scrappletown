@@ -1,6 +1,6 @@
 # scrappletown.com
 
-Source for <https://scrappletown.com>: projects, blog and resume. Built with
+Source for <https://scrappletown.com>: what I'm working on, by category, with a feed of posts and updates. Built with
 [Eleventy](https://www.11ty.dev) into plain static files and served by GitHub Pages.
 See [`PLAN.md`](PLAN.md) for what the site is for and what's next.
 
@@ -19,8 +19,8 @@ npm run check      # production build + broken-link check (what CI runs)
 |---|---|
 | Name, tagline, GitHub / Nostr / email links | `src/_data/site.js` |
 | A project | `src/projects/<slug>.md` (front matter for the card, body for its page) |
-| Project groups and their order | `src/_data/groups.js` |
-| Resume (summary, skills, experience, education) | `src/_data/resume.js` |
+| Categories (Health, Finance, …), their order and blurbs; each gets a page and a nav link | `src/_data/groups.js` |
+| About page (intro, skills, optional experience and education) | `src/_data/about.js` |
 | Home page | `src/index.njk` |
 | Look and feel | `src/assets/site.css` |
 | Files copied as-is to the site root (`CNAME`, `robots.txt`) | `src/static/` |
@@ -32,7 +32,7 @@ Copy any file in `src/projects/` and change the front matter:
 ```yaml
 title: YesChef
 tagline: One line for the card.
-group: startos          # an id from src/_data/groups.js
+group: health           # a category id from src/_data/groups.js
 order: 10               # lower comes first
 featured: true          # also show it on the home page
 status: Released
@@ -45,7 +45,20 @@ website: https://…                                # optional, with websiteLabe
 image: /assets/img/….png                          # optional screenshot, with imageAlt
 ```
 
-Projects with a `repo` are also listed under "Open source" on the resume.
+Leave out `repo` for projects whose source isn't public yet.
+
+### Post a short update
+
+Updates show in full on the home page feed. Add `src/updates/YYYY-MM-DD-slug.md`:
+
+```markdown
+---
+title: YesChef 1.4 is out
+projects: [yeschef]     # optional: also show it under News on these project pages
+---
+
+A sentence or two, Markdown allowed.
+```
 
 ### Write a post
 
@@ -60,7 +73,8 @@ summary: One line for the blog list.
 Markdown here.
 ```
 
-The date comes from the file name, and the address is `/blog/slug/`. Add `draft: true` to keep
+The date comes from the file name, and the address is `/blog/slug/`. Posts show as a title and
+summary in the feed. `projects: [slug, …]` works here too. Add `draft: true` to keep
 a post off the published site; `npm start` still shows it so you can preview.
 
 ## Publishing

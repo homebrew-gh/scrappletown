@@ -2,7 +2,7 @@
 title: ERV
 fullName: Energy Radiance Vitality
 tagline: Local-first health and training log with live workouts and Bluetooth sensors.
-group: suite
+group: health
 order: 2
 featured: true
 status: Usable today

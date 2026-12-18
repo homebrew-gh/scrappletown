@@ -1,10 +1,10 @@
-// Everything on /resume/. Empty lists are hidden, so the page only shows what's filled in.
-// The open-source section is built from the projects in src/projects/ automatically.
+// The /about/ page. Empty lists are hidden, so the page only shows what's filled in.
 export default {
-  headline: "Builder of self-hosted, privacy-first software",
-  summary:
-    "I build open-source apps that keep personal data on hardware you own: Android apps in Kotlin, servers in Rust and Python, web apps in React, and StartOS packages that make them a one-click install. Nostr for identity, plain files and SQLite for storage, and AI agents as the glue between apps.",
-  location: "", // e.g. "Somewhere, USA · remote"
+  intro: [
+    "I build open-source apps that keep personal data on hardware you own: Android apps in Kotlin, servers in Rust and Python, web apps in React, and StartOS packages that make them a one-click install.",
+    "Nostr is how you sign in, plain files and SQLite are where your data lives, and AI agents are the glue between apps, drafting changes that you approve.",
+  ],
+  location: "", // e.g. "Somewhere, USA"
 
   skills: [
     { area: "Languages", items: ["Kotlin", "Rust", "TypeScript", "Python", "SQL"] },
@@ -15,9 +15,9 @@ export default {
     { area: "AI", items: ["Agent workflows over MCP", "OpenAI-compatible private and local inference"] },
   ],
 
+  // Optional, for people who want the traditional version.
   // { role, org, url, start, end, points: [] }  (end: "" for current)
   experience: [],
-
   // { title, org, year }
   education: [],
 };

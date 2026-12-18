@@ -1,0 +1,33 @@
+---
+layout: base.njk
+pagination:
+  data: groups
+  size: 1
+  alias: g
+permalink: "/{{ g.id }}/"
+eleventyComputed:
+  title: "{{ g.title }}"
+  description: "{{ g.blurb }}"
+---
+<div class="wrap">
+  <header class="page-head">
+    <p class="crumb"><a href="/projects/">Projects</a></p>
+    <h1>{{ g.title }}</h1>
+    <p class="lede">{{ g.blurb }}</p>
+  </header>
+  {%- set items = collections.projects | where("group", g.id) %}
+  <div class="grid">
+    {%- for p in items %}
+    {% include "project-card.njk" %}
+    {%- endfor %}
+  </div>
+  {%- set related = collections.stream | taggedProject(items) %}
+  {%- if related.length %}
+  <section class="section">
+    <div class="section-head"><h2>Recent news</h2></div>
+    {%- for item in related | head(5) %}
+    {% include "stream-item.njk" %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+</div>

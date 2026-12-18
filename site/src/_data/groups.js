@@ -1,19 +1,29 @@
-// Project groups, in the order they appear on /projects/. Each project's `group` names one.
+// Project categories, in nav and page order. Each project's `group` names one `id`.
+// Each category gets its own page at /<id>/.
 export default [
   {
-    id: "suite",
-    title: "The homebrew suite",
-    blurb:
-      "Personal apps that share one Nostr identity, keep their data on your own server and link to each other's records.",
+    id: "health",
+    title: "Health",
+    blurb: "Training, recovery and what's for dinner: health logs, recipes and meal plans that stay on your own devices and server.",
   },
   {
-    id: "startos",
-    title: "Self-hosting and StartOS",
-    blurb: "Packages and companion apps for software you run yourself.",
+    id: "finance",
+    title: "Finance",
+    blurb: "Fiat and bitcoin, tracked privately: paychecks, bills, budgets, net worth, buys and UTXOs.",
   },
   {
-    id: "rogerup",
-    title: "RogerUp Labs",
-    blurb: "Flight alerts for families and groups.",
+    id: "aviation",
+    title: "Aviation",
+    blurb: "Flight alerts for families and groups, from free public ADS-B data. Built under RogerUp Labs.",
+  },
+  {
+    id: "home",
+    title: "Home",
+    blurb: "Everything a household maintains: appliances, vehicles, warranties, projects and pets.",
+  },
+  {
+    id: "memories",
+    title: "Memories",
+    blurb: "A dated, permanent record of a life: diary entries, recordings, photos and documents, kept for good.",
   },
 ];

@@ -1,7 +1,7 @@
 ---
 title: TailWatcher
 tagline: Takeoff and landing alerts for the flights your family cares about.
-group: rogerup
+group: aviation
 order: 20
 featured: true
 status: Released

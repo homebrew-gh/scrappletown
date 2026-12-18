@@ -1,7 +1,8 @@
 # scrappletown.com plan
 
 The public face of everything in this repo's [`PLAN.md`](../PLAN.md) and the apps around it:
-one place to show the open-source projects, write about building them, and keep a resume.
+one place to point people to when they want to see what I'm working on. It works like a CV
+without looking like one: the projects by category, and a running feed of posts and updates.
 
 ## Who it's for
 
@@ -17,31 +18,39 @@ one place to show the open-source projects, write about building them, and keep 
 - **Owned, not rented.** The source is in git; the domain is mine; GitHub Pages is only the
   host. Moving to a box at home or another static host means copying `_site/`.
 - **One file per thing.** A project or a post is one Markdown file; the site's name and links,
-  the groups and the resume are small data files.
-- **Light and dark** follow the system; the resume prints cleanly to PDF.
+  the categories and the About page are small data files.
+- **Light and dark** follow the system.
 
 ## What's built (v1)
 
 | Page | What it shows |
 |---|---|
-| `/` | Intro, featured projects, what ties them together, latest posts |
-| `/projects/` | Every project, grouped: the homebrew suite, self-hosting and StartOS, RogerUp Labs |
-| `/projects/<slug>/` | Status, platforms, stack, license, links to source / release / website, a screenshot, a short write-up |
-| `/blog/`, `/blog/<slug>/` | Posts from Markdown, newest first; drafts preview locally only |
-| `/feed.xml` | Atom feed of the blog |
-| `/resume/` | Summary, open-source work (from the project files), skills; experience and education appear once filled in |
+| `/` | Short intro; **Latest**, a feed of updates (shown in full) and posts (title and summary); **Working on**, every project by category with its status |
+| `/health/`, `/finance/`, `/aviation/`, `/home/`, `/memories/` | One page per category, in the main nav: its projects and recent news about them |
+| `/projects/` | All categories on one page |
+| `/projects/<slug>/` | Status, platforms, stack, license, links to source / release / website, a screenshot, a short write-up, and news tagged with it |
+| `/suite/` | How the homebrew apps fit together |
+| `/blog/`, `/blog/<slug>/`, `/updates/<slug>/` | Every post and update; drafts preview locally only |
+| `/about/` | Who I am, how to reach me, what I work with; experience and education appear only if filled in |
+| `/feed.xml` | Atom feed of posts and updates |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | The basics; Open Graph tags and a share image on every page |
 
-Projects included: the homebrew suite overview, FiatLife, ERV, Cypher Log, YesChef, Mealie for
-StartOS, TailWatcher and GatherFlights. Left out for now: NoMoXcel and the suite repo (private),
-shrincs.review (a fork; add it if it should count as mine).
+Categories:
+
+- **Health:** ERV, YesChef, Mealie for StartOS
+- **Finance:** FiatLife, NoMoXcel (source not public yet)
+- **Aviation:** TailWatcher, GatherFlights (RogerUp Labs)
+- **Home:** Cypher Log
+- **Memories:** TimeStamp (planning)
+
+Left out for now: shrincs.review (a fork; add it if it should count as mine).
 
 ## Needs from me before launch
 
 - [ ] Decide where the site's repo lives so GitHub Pages can serve it (see `README.md`,
       Publishing step 1), then do the Pages and DNS setup there.
-- [ ] Resume: real name (or keep "Sam"), location, experience, education, contact email in
-      `src/_data/site.js` and `src/_data/resume.js`. Check the skills list.
+- [ ] About: real name (or keep "Sam"), contact email and location in `src/_data/site.js` and
+      `src/_data/about.js`. Check the skills list.
 - [ ] Nostr: add my npub link to `site.js`.
 - [ ] Read the two posts; publish or rewrite the draft on moving off relays.
 - [ ] Screenshots for FiatLife, ERV, Cypher Log and TailWatcher (`image:` in each project file).
@@ -54,7 +63,7 @@ shrincs.review (a fork; add it if it should count as mine).
 - **Live project facts at build time:** latest release version and date for each repo from the
   GitHub API in a `_data` file, cached, so cards never go stale. Falls back to the front matter
   when the API isn't reachable.
-- **Release notes as posts:** a short post per notable release, linked from the project page.
+- **Release updates from GitHub:** turn each new release into an update tagged with its project.
 - **Cross-post to Nostr:** publish each blog post as a NIP-23 long-form note (kind 30023) signed
   from my signer, linking back to the canonical URL. Fits the suite's "Nostr for publishing what
   you choose to make public."

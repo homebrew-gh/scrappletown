@@ -13,6 +13,6 @@ each other's records, with AI agents as the connective tissue.
 | File | What |
 |------|------|
 | [`PLAN.md`](PLAN.md) | End goal, architecture, where each app fits, the interop contract, backend rework, order of work |
-| [`site/`](site/) | Source for [scrappletown.com](https://scrappletown.com): projects, blog and resume ([plan](site/PLAN.md)) |
+| [`site/`](site/) | Source for [scrappletown.com](https://scrappletown.com): what I'm working on, plus posts and updates ([plan](site/PLAN.md)) |
 
 App-specific plans stay in each app's repo; this repo holds what spans them.

@@ -1,7 +1,7 @@
 ---
 title: FiatLife
 tagline: Track your fiat finances privately, from paycheck to net worth.
-group: suite
+group: finance
 order: 1
 featured: true
 status: Released
@@ -20,5 +20,5 @@ server that you run yourself, packaged for StartOS.
 - **Bills tracker** that normalizes weekly-to-annual bills into a monthly cost.
 - Debts, budgets, goals and net worth, with bills and statements kept as attachments.
 
-In the [homebrew suite](/projects/#suite), FiatLife owns the money: budgets (including the budget of
+In the [homebrew suite](/suite/), FiatLife owns the money: budgets (including the budget of
 a home project), bills and net worth. Other apps link to its records rather than copying them.

@@ -1,16 +1,15 @@
 ---
 title: The homebrew suite
 tagline: Personal apps that know about each other, on a server you own.
-group: suite
-order: 0
-featured: false
+layout: project.njk
+permalink: /suite/
 status: Planning
 platforms: [StartOS, Docker]
 stack: [Nostr, MCP, SQLite, HTTP]
 ---
 
-The suite is the idea that ties [FiatLife](/projects/fiatlife/), [ERV](/projects/erv/),
-[Cypher Log](/projects/cypherlog/), NoMoXcel (bitcoin) and TimeStamp (timeline and diary)
+The suite is the idea that ties [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/),
+[ERV](/projects/erv/), [Cypher Log](/projects/cypherlog/) and [TimeStamp](/projects/timestamp/)
 together. Each app keeps its own records on your own box, and each shows live links to the others'
 records where they're related.
 

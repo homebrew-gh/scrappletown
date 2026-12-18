@@ -2,53 +2,47 @@
 layout: base.njk
 title: Scrappletown
 ---
-<section class="hero">
+<section class="intro">
   <div class="wrap">
-    <p class="eyebrow">Hi, I'm {{ site.author }}.</p>
-    <h1>I build open-source software that keeps your life's records on hardware you own.</h1>
-    <p class="lede">Money, bitcoin, home, health, meals and travel, in apps that run on your own server, sign you in with your Nostr key and work together without a middleman. Everything here is free and open source.</p>
-    <p class="actions">
-      <a class="button" href="/projects/">See the projects</a>
-      <a class="button ghost" href="/resume/">Resume</a>
-    </p>
+    <h1>Hi, I'm {{ site.author }}. I build open-source software that keeps your life's records on hardware you own.</h1>
+    <p class="lede">Health, money, flights, home and memories, in apps that run on your own server and sign you in with your Nostr key. Here's what I'm working on and what's new.</p>
   </div>
 </section>
 
-<section class="wrap section">
-  <div class="section-head">
-    <h2>Projects</h2>
-    <a href="/projects/">All projects →</a>
-  </div>
-  <div class="grid">
-    {%- for p in collections.projects %}{% if p.data.featured %}
-    {% include "project-card.njk" %}
-    {%- endif %}{% endfor %}
-  </div>
-</section>
-
-<section class="wrap section">
-  <div class="section-head">
-    <h2>What ties them together</h2>
-  </div>
-  <ul class="principles">
-    <li><strong>Your box holds your data.</strong> Each app keeps its records on your own server, not someone else's cloud.</li>
-    <li><strong>One identity.</strong> Your Nostr key signs you in everywhere and never leaves your signer.</li>
-    <li><strong>Link, don't copy.</strong> Apps show each other's records as live links instead of duplicating them.</li>
-    <li><strong>Agents draft, you approve.</strong> AI can work across the apps, but nothing it writes counts until you say so.</li>
-  </ul>
-  <p><a href="/projects/homebrew-suite/">Read about the homebrew suite →</a></p>
-</section>
-
-{%- if collections.posts.length %}
-<section class="wrap section">
-  <div class="section-head">
-    <h2>From the blog</h2>
-    <a href="/blog/">All posts →</a>
-  </div>
-  <ul class="post-list">
-    {%- for post in collections.posts | head(3) %}
-    <li><a href="{{ post.url }}">{{ post.data.title }}</a> <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></li>
+<div class="wrap home-cols">
+  <section class="feed" aria-labelledby="latest">
+    <div class="section-head">
+      <h2 id="latest">Latest</h2>
+      <a href="/feed.xml">Feed</a>
+    </div>
+    {%- for item in collections.stream | head(10) %}
+    {% include "stream-item.njk" %}
     {%- endfor %}
-  </ul>
-</section>
-{%- endif %}
+    {%- if collections.stream.length > 10 %}<p><a href="/blog/">Older posts and updates →</a></p>{% endif %}
+  </section>
+
+  <aside class="working-on" aria-labelledby="working">
+    <div class="section-head">
+      <h2 id="working">Working on</h2>
+      <a href="/projects/">All</a>
+    </div>
+    {%- for g in groups %}
+    {%- set items = collections.projects | where("group", g.id) %}
+    {%- if items.length %}
+    <section class="wo-group">
+      <h3><a href="/{{ g.id }}/">{{ g.title }}</a></h3>
+      <ul>
+        {%- for p in items %}
+        <li>
+          <a href="{{ p.url }}">{{ p.data.title }}</a>
+          <span class="wo-status">{{ p.data.status }}</span>
+          <span class="wo-tagline">{{ p.data.tagline }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+    <p class="wo-more"><a href="/suite/">How the apps fit together →</a></p>
+  </aside>
+</div>

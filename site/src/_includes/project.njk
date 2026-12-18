@@ -2,7 +2,8 @@
 layout: base.njk
 ---
 <article class="wrap narrow project">
-  <p class="crumb"><a href="/projects/">Projects</a></p>
+  {%- set cat = (groups | selectattr("id", "equalto", group) | first) if group else null %}
+  <p class="crumb">{% if cat %}<a href="/{{ cat.id }}/">{{ cat.title }}</a>{% else %}<a href="/projects/">Projects</a>{% endif %}</p>
   <h1>{{ title }}</h1>
   {%- if fullName %}<p class="full-name">{{ fullName }}</p>{% endif %}
   <p class="lede">{{ tagline }}</p>
@@ -27,4 +28,14 @@ layout: base.njk
   <div class="prose">
     {{ content | safe }}
   </div>
+
+  {%- set news = collections.stream | taggedProject([page]) %}
+  {%- if news.length %}
+  <section class="section">
+    <div class="section-head"><h2>News</h2></div>
+    {%- for item in news | head(5) %}
+    {% include "stream-item.njk" %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
 </article>

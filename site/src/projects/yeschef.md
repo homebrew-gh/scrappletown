@@ -1,7 +1,7 @@
 ---
 title: YesChef
 tagline: A native Android app for Mealie that works in the kitchen with no signal.
-group: startos
+group: health
 order: 10
 featured: true
 status: Released

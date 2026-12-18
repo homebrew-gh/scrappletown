@@ -16,6 +16,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/blog/*.md").sort((a, b) => b.date - a.date),
   );
+  eleventyConfig.addCollection("updates", (api) =>
+    api.getFilteredByGlob("src/updates/*.md").sort((a, b) => b.date - a.date),
+  );
+  // Posts and updates together, newest first: the home page feed, /blog/ and /feed.xml.
+  eleventyConfig.addCollection("stream", (api) =>
+    api.getFilteredByGlob(["src/blog/*.md", "src/updates/*.md"]).sort((a, b) => b.date - a.date),
+  );
   eleventyConfig.addCollection("projects", (api) =>
     api.getFilteredByGlob("src/projects/*.md").sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)),
   );
@@ -26,12 +33,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("where", (items, key, value) => items.filter((i) => i.data[key] === value));
+  // Stream items whose `projects:` front matter names any of the given project pages.
+  eleventyConfig.addFilter("taggedProject", (items, projects) => {
+    const slugs = new Set(projects.map((p) => p.fileSlug));
+    return items.filter((i) => (i.data.projects || []).some((s) => slugs.has(s)));
+  });
   eleventyConfig.addFilter("absolute", (path) => new URL(path, site.url).href);
 
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
     outputPath: "/feed.xml",
-    collection: { name: "posts", limit: 20 },
+    collection: { name: "stream", limit: 30 },
     metadata: {
       language: "en",
       title: site.title,

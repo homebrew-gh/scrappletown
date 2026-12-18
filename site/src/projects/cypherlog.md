@@ -1,10 +1,10 @@
 ---
 title: Cypher Log
 tagline: A private hub for your home, vehicles, maintenance, warranties and projects.
-group: suite
+group: home
 order: 3
 featured: true
-status: In use, server rebuild planned
+status: In use
 platforms: [Web, Android]
 stack: [React, TypeScript, Tailwind CSS, Capacitor, Nostr]
 license: MIT

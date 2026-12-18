@@ -1,7 +1,7 @@
 ---
 title: Mealie for StartOS
 tagline: Mealie packaged for StartOS, with an optional AI connector over MCP.
-group: startos
+group: health
 order: 11
 featured: false
 status: Released

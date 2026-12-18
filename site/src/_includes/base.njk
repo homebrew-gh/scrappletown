@@ -29,8 +29,11 @@
         <span>{{ site.title }}</span>
       </a>
       <nav aria-label="Main">
-        {%- set nav = [["Projects", "/projects/"], ["Blog", "/blog/"], ["Resume", "/resume/"]] %}
-        {%- for item in nav %}
+        {%- for g in groups %}
+        <a href="/{{ g.id }}/"{% if page.url == "/" + g.id + "/" or group == g.id %} aria-current="page"{% endif %}>{{ g.title }}</a>
+        {%- endfor %}
+        <span class="nav-sep" aria-hidden="true"></span>
+        {%- for item in [["Blog", "/blog/"], ["About", "/about/"]] %}
         <a href="{{ item[1] }}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
         {%- endfor %}
       </nav>

@@ -1,7 +1,7 @@
 ---
 title: GatherFlights
 tagline: Everyone's flights on one live arrivals board.
-group: rogerup
+group: aviation
 order: 21
 featured: false
 status: Coming soon

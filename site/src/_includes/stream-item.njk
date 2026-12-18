@@ -1,0 +1,14 @@
+{%- if item.data.kind == "update" %}
+<article class="stream-item update">
+  <p class="stream-meta"><span class="kind">Update</span> <a href="{{ item.url }}"><time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time></a></p>
+  <h3>{{ item.data.title }}</h3>
+  <div class="prose">{{ item.content | safe }}</div>
+</article>
+{%- else %}
+<article class="stream-item post">
+  <p class="stream-meta"><span class="kind">Post</span> <time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time></p>
+  <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+  {%- if item.data.summary %}<p>{{ item.data.summary }}</p>{% endif %}
+  <p><a href="{{ item.url }}">Read the post →</a></p>
+</article>
+{%- endif %}

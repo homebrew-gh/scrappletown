@@ -1,21 +1,20 @@
 ---
 layout: base.njk
 title: Projects
-description: Open-source apps, StartOS packages and flight tools by Sam.
+description: Everything Sam is building, by category.
 permalink: /projects/
 ---
 <div class="wrap">
   <header class="page-head">
     <h1>Projects</h1>
-    <p class="lede">Everything here is open source. Most of it runs on a server you own.</p>
+    <p class="lede">Everything I'm building, by category. All open source, and most of it runs on a server you own.</p>
   </header>
-
   {%- for g in groups %}
   {%- set items = collections.projects | where("group", g.id) %}
   {%- if items.length %}
   <section class="section" id="{{ g.id }}">
     <div class="section-head">
-      <h2>{{ g.title }}</h2>
+      <h2><a href="/{{ g.id }}/">{{ g.title }}</a></h2>
     </div>
     <p class="group-blurb">{{ g.blurb }}</p>
     <div class="grid">

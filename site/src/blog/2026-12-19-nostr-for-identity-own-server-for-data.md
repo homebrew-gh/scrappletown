@@ -35,4 +35,4 @@ remodel on budget, and when was the furnace last serviced?" by asking each app t
 tools. The rule that keeps that safe: **agents draft, you approve.** Nothing an agent writes takes
 effect until you do.
 
-More on the [homebrew suite](/projects/homebrew-suite/).
+More on the [homebrew suite](/suite/).
