@@ -1,0 +1,8 @@
+<article class="card">
+  <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+  <p>{{ p.data.tagline }}</p>
+  <ul class="meta" aria-label="Details">
+    {%- if p.data.status %}<li class="status">{{ p.data.status }}</li>{% endif %}
+    {%- for plat in p.data.platforms %}<li>{{ plat }}</li>{% endfor %}
+  </ul>
+</article>

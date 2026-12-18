@@ -1,0 +1,30 @@
+---
+layout: base.njk
+---
+<article class="wrap narrow project">
+  <p class="crumb"><a href="/projects/">Projects</a></p>
+  <h1>{{ title }}</h1>
+  {%- if fullName %}<p class="full-name">{{ fullName }}</p>{% endif %}
+  <p class="lede">{{ tagline }}</p>
+
+  <dl class="facts">
+    {%- if status %}<div><dt>Status</dt><dd>{{ status }}</dd></div>{% endif %}
+    {%- if platforms and platforms.length %}<div><dt>Runs on</dt><dd>{{ platforms | join(", ") }}</dd></div>{% endif %}
+    {%- if stack and stack.length %}<div><dt>Built with</dt><dd>{{ stack | join(", ") }}</dd></div>{% endif %}
+    {%- if license %}<div><dt>License</dt><dd>{{ license }}</dd></div>{% endif %}
+  </dl>
+
+  <p class="actions">
+    {%- if repo %}<a class="button" href="{{ repo }}">Source on GitHub</a>{% endif %}
+    {%- if releases %}<a class="button ghost" href="{{ releases }}">Latest release</a>{% endif %}
+    {%- if website %}<a class="button ghost" href="{{ website }}">{{ websiteLabel or "Website" }}</a>{% endif %}
+  </p>
+
+  {%- if image %}
+  <figure class="shot"><img src="{{ image }}" alt="{{ imageAlt }}" loading="lazy"></figure>
+  {%- endif %}
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>

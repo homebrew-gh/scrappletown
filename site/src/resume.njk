@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Resume
+description: Resume and open-source work of Sam, builder of self-hosted, privacy-first software.
+permalink: /resume/
+---
+<div class="wrap narrow resume">
+  <header class="page-head">
+    <h1>{{ site.author }}</h1>
+    <p class="lede">{{ resume.headline }}</p>
+    <p class="resume-contact">
+      {%- if resume.location %}<span>{{ resume.location }}</span>{% endif %}
+      <span>scrappletown.com</span>
+      {%- if site.links.github %}<a href="{{ site.links.github }}">{{ site.links.github | replace("https://", "") }}</a>{% endif %}
+      {%- if site.links.email %}<a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>{% endif %}
+    </p>
+    <p class="no-print"><button class="button ghost" type="button" onclick="window.print()">Print or save as PDF</button></p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{ resume.summary }}</p>
+  </section>
+
+  {%- if resume.experience.length %}
+  <section>
+    <h2>Experience</h2>
+    {%- for job in resume.experience %}
+    <div class="entry">
+      <h3>{{ job.role }}, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</h3>
+      <p class="when">{{ job.start }} to {{ job.end or "present" }}</p>
+      {%- if job.points.length %}<ul>{% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  <section>
+    <h2>Open source</h2>
+    {%- for p in collections.projects %}{% if p.data.repo %}
+    <div class="entry">
+      <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+      <p>{{ p.data.tagline }}{% if p.data.stack.length %} <span class="when">{{ p.data.stack | join(", ") }}</span>{% endif %}</p>
+    </div>
+    {%- endif %}{% endfor %}
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      {%- for s in resume.skills %}
+      <div><dt>{{ s.area }}</dt><dd>{{ s.items | join(", ") }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  {%- if resume.education.length %}
+  <section>
+    <h2>Education</h2>
+    {%- for e in resume.education %}
+    <div class="entry"><h3>{{ e.title }}</h3><p class="when">{{ e.org }}{% if e.year %}, {{ e.year }}{% endif %}</p></div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+</div>
