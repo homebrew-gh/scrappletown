@@ -4,6 +4,29 @@ Source for <https://scrappletown.com>: what I'm working on, by category, with a 
 [Eleventy](https://www.11ty.dev) into plain static files and served by GitHub Pages.
 See [`PLAN.md`](PLAN.md) for what the site is for and what's next.
 
+## Publish from the browser
+
+Go to **<https://scrappletown.com/admin/>** (works on a phone too). It's
+[Sveltia CMS](https://sveltiacms.app): a form for updates, posts, projects and site settings.
+**Save** commits the Markdown file to `main` on GitHub, and the Site workflow puts it live in
+about a minute. Nothing runs on a server; the editor talks straight to GitHub from your browser.
+
+Sign in once per browser with **Sign In Using Access Token**:
+
+1. Click the link on the sign-in screen, or open GitHub → Settings → Developer settings →
+   Personal access tokens → **Fine-grained tokens** → Generate new token.
+2. Repository access: **Only select repositories** → the site's repo.
+   Permissions: **Contents: Read and write** (the link pre-fills this).
+3. Pick an expiry, generate, and paste the token into the editor. It's stored only in that
+   browser.
+
+The **Sign In with GitHub** button needs a small OAuth helper
+([sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth), a free Cloudflare Worker) and
+`base_url` in `src/admin/config.yml`. Not set up; the token is enough for one person.
+
+Editor settings (fields, folders, which repo it writes to) are in `src/admin/config.yml`.
+If the site moves to its own repo, update `repo` there and drop the `site/` prefix from its paths.
+
 ## Run it locally
 
 ```sh
@@ -17,13 +40,16 @@ npm run check      # production build + broken-link check (what CI runs)
 
 | To change | Edit |
 |---|---|
-| Name, tagline, GitHub / Nostr / email links | `src/_data/site.js` |
+| Name, tagline, GitHub / Nostr / email links | `src/_data/site.json` (or Site settings in the editor) |
 | A project | `src/projects/<slug>.md` (front matter for the card, body for its page) |
-| Categories (Health, Finance, …), their order and blurbs; each gets a page and a nav link | `src/_data/groups.js` |
-| About page (intro, skills, optional experience and education) | `src/_data/about.js` |
+| Categories (Health, Finance, …), their order and blurbs; each gets a page and a nav link | `src/_data/groups.jsonon` |
+| About page (intro, skills, optional experience and education) | `src/_data/about.json` |
 | Home page | `src/index.njk` |
 | Look and feel | `src/assets/site.css` |
 | Files copied as-is to the site root (`CNAME`, `robots.txt`) | `src/static/` |
+| The editor at `/admin/` | `src/admin/config.yml` |
+
+Everything below can also be done in the editor at `/admin/`; it writes the same files.
 
 ### Add a project
 
@@ -32,7 +58,7 @@ Copy any file in `src/projects/` and change the front matter:
 ```yaml
 title: YesChef
 tagline: One line for the card.
-group: health           # a category id from src/_data/groups.js
+group: health           # a category id from src/_data/groups.json
 order: 10               # lower comes first
 featured: true          # also show it on the home page
 status: Released

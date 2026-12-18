@@ -14,7 +14,7 @@ without looking like one: the projects by category, and a running feed of posts 
 ## Principles
 
 - **Static and boring.** Plain HTML and CSS from Markdown, no client-side framework, no tracking,
-  no cookies, no third-party fonts or scripts. Fast on a phone, readable without JavaScript.
+  no cookies, no third-party fonts or scripts on public pages. Fast on a phone, readable without JavaScript.
 - **Owned, not rented.** The source is in git; the domain is mine; GitHub Pages is only the
   host. Moving to a box at home or another static host means copying `_site/`.
 - **One file per thing.** A project or a post is one Markdown file; the site's name and links,
@@ -33,6 +33,7 @@ without looking like one: the projects by category, and a running feed of posts 
 | `/blog/`, `/blog/<slug>/`, `/updates/<slug>/` | Every post and update; drafts preview locally only |
 | `/about/` | Who I am, how to reach me, what I work with; experience and education appear only if filled in |
 | `/feed.xml` | Atom feed of posts and updates |
+| `/admin/` | Browser editor (Sveltia CMS) for updates, posts, projects and settings; saves commit to GitHub and the site republishes itself |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | The basics; Open Graph tags and a share image on every page |
 
 Categories:
@@ -49,13 +50,16 @@ Left out for now: shrincs.review (a fork; add it if it should count as mine).
 
 - [ ] Decide where the site's repo lives so GitHub Pages can serve it (see `README.md`,
       Publishing step 1), then do the Pages and DNS setup there.
-- [ ] About: real name (or keep "Sam"), contact email and location in `src/_data/site.js` and
-      `src/_data/about.js`. Check the skills list.
-- [ ] Nostr: add my npub link to `site.js`.
+- [ ] About: real name (or keep "Sam"), contact email and location in `src/_data/site.json` and
+      `src/_data/about.json`. Check the skills list.
+- [ ] Nostr: add my npub link to `site.json`.
 - [ ] Read the two posts; publish or rewrite the draft on moving off relays.
 - [ ] Screenshots for FiatLife, ERV, Cypher Log and TailWatcher (`image:` in each project file).
 
 ## Next (v2)
+
+- **Publish from Nostr too:** pull my NIP-23 long-form notes (kind 30023) into the blog at build
+  time on a schedule, so writing in any Nostr client also posts here.
 
 - **NIP-05 identity:** serve `/.well-known/nostr.json` so my npub verifies as
   `sam@scrappletown.com` (or `_@scrappletown.com`). Needs the hex pubkey; GitHub Pages serves
