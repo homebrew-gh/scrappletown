@@ -48,8 +48,8 @@ Left out for now: shrincs.review (a fork; add it if it should count as mine).
 
 ## Needs from me before launch
 
-- [ ] Decide where the site's repo lives so GitHub Pages can serve it (see `README.md`,
-      Publishing step 1), then do the Pages and DNS setup there.
+- [x] Repo is public (renamed to `scrappletown`), so GitHub Pages can serve it.
+- [ ] Pages source, custom domain and DNS (see `README.md`, Publishing).
 - [ ] About: real name (or keep "Sam"), contact email and location in `src/_data/site.json` and
       `src/_data/about.json`. Check the skills list.
 - [ ] Nostr: add my npub link to `site.json`.

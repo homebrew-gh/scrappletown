@@ -1,6 +1,6 @@
-# homebrew-suite
+# scrappletown
 
-Suite-level plan and (eventually) the shared interop contract for the homebrew apps:
+Source for [scrappletown.com](https://scrappletown.com) (in [`site/`](site/)), plus the suite-level plan and (eventually) the shared interop contract for the homebrew apps:
 self-hosted apps that share one Nostr identity, keep their data on your own server, and link to
 each other's records, with AI agents as the connective tissue.
 

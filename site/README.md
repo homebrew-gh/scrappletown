@@ -25,7 +25,7 @@ The **Sign In with GitHub** button needs a small OAuth helper
 `base_url` in `src/admin/config.yml`. Not set up; the token is enough for one person.
 
 Editor settings (fields, folders, which repo it writes to) are in `src/admin/config.yml`.
-If the site moves to its own repo, update `repo` there and drop the `site/` prefix from its paths.
+If the repo is renamed or the site moves, update `repo` there (and the paths, if `site/` moves).
 
 ## Run it locally
 
@@ -110,15 +110,12 @@ to GitHub Pages. Pull requests get the build and link check only.
 
 One-time setup:
 
-1. **Make Pages available to the repo.** GitHub Pages needs a public repository on the free
-   plan (private repos need GitHub Pro or a paid org). Either make this repo public, or move
-   `site/` and the workflow into a new public repo such as `homebrew-gh/scrappletown.com`
-   (put the contents of `site/` at its root and drop `working-directory` and the `site/`
-   prefixes from the workflow).
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. **Settings → Pages → Custom domain:** `scrappletown.com`, then tick **Enforce HTTPS** once
+The repo must stay public for GitHub Pages on the free plan.
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Settings → Pages → Custom domain:** `scrappletown.com`, then tick **Enforce HTTPS** once
    the certificate is issued (can take up to an hour).
-4. **DNS at your registrar:**
+3. **DNS at your registrar:**
 
    | Type | Name | Value |
    |---|---|---|
@@ -132,5 +129,5 @@ One-time setup:
    | AAAA | `@` | `2606:50c0:8003::153` |
    | CNAME | `www` | `homebrew-gh.github.io` |
 
-5. **Recommended:** verify the domain for your account (GitHub → Settings → Pages → Add a
+4. **Recommended:** verify the domain for your account (GitHub → Settings → Pages → Add a
    domain) so nobody else can claim it for their own Pages site.

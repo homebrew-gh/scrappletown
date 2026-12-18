@@ -1,10 +1,10 @@
 # Settings for the editor at scrappletown.com/admin (Sveltia CMS: https://sveltiacms.app/docs).
 # Saving in the editor commits to GitHub, and the Site workflow publishes the change in about a minute.
-# If the site moves to its own repo, change `repo` and drop the `site/` prefix from every path.
+# If the repo is renamed, change `repo`. If site/ moves, change every path below.
 
 backend:
   name: github
-  repo: homebrew-gh/homebrew-suite
+  repo: homebrew-gh/scrappletown
   branch: main
   commit_messages:
     create: "Site: add {{collection}} “{{slug}}”"
