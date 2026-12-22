@@ -24,8 +24,8 @@ notifications, and **publishing** the things you choose to make public.
 
 ## Apps that know about each other
 
-The bigger change is that the apps will link to each other. A home project's budget lives in
-FiatLife, its plan in Cypher Log and its story in TimeStamp, and each app shows the others' pieces
+The bigger change is that the apps will link to each other. A home project's plan and
+budget live in Cypher Log, what was paid for it in FiatLife and its story in TimeStamp, and each app shows the others' pieces
 as live cards. Every fact has exactly one home; the other apps hold a link, never a copy.
 
 ## Agents as the glue

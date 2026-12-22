@@ -15,8 +15,9 @@ records where they're related.
 
 - **One identity.** Your Nostr key signs you in to every app. It never leaves your signer.
 - **Your own server.** Each app keeps its data in its own SQLite database and files on your StartOS box.
-- **Link, don't copy.** Every fact has one home. A home project's budget lives in FiatLife, its
-  plan in Cypher Log and its story in TimeStamp, and each app shows the others' pieces as cards.
+- **Link, don't copy.** Every fact has one home. A home project's plan and budget live in
+  Cypher Log, what was paid for it in FiatLife and its story in TimeStamp, and each app shows the
+  others' pieces as cards.
 - **Agents draft, you approve.** An AI agent works across every app through each app's MCP tools,
   but nothing it writes takes effect until you approve it.
 - **Any piece can be left out.** Every app works on its own.

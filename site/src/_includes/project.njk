@@ -30,6 +30,21 @@ layout: base.njk
     {{ content | safe }}
   </div>
 
+  {%- if screenshots and screenshots.length %}
+  <section class="section" aria-labelledby="screenshots">
+    <div class="section-head"><h2 id="screenshots">Screenshots</h2></div>
+    {%- if screenshotsNote %}<p class="group-blurb">{{ screenshotsNote }}</p>{% endif %}
+    <div class="shots">
+      {%- for s in screenshots %}
+      <figure{% if s.phone %} class="phone"{% endif %}>
+        <a href="{{ s.image }}"><img src="{{ s.image }}" alt="{{ s.alt }}" loading="lazy"></a>
+        {%- if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
   {%- if phoneSetup %}
   <aside class="callout">
     <p><strong>Using it with a Start9 server?</strong> Your phone needs to trust the server's certificate and be able to reach it. <a href="/start9/">Connect your phone to your Start9 server →</a></p>

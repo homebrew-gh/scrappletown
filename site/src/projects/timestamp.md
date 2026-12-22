@@ -19,7 +19,7 @@ photos and documents, each with a date, kept permanently.
 - **Sealed copies.** Unlike the other apps, TimeStamp copies on purpose: when an entry links a
   finished home project, it keeps sealed copies of the final photos and invoice.
 - **Linked to everything.** An entry can link the [Cypher Log](/projects/cypherlog/) project and
-  [FiatLife](/projects/fiatlife/) budget it's about, and shows them as live cards.
+  [FiatLife](/projects/fiatlife/) payments it's about, and shows them as live cards.
 
 It's the first app being built to the suite's interop contract, so it doubles as the reference
 for how the other apps share cards, links and change feeds.

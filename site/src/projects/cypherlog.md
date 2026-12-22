@@ -20,5 +20,5 @@ maintenance schedules, subscriptions, warranties, service providers, projects an
 - End-to-end encrypted with your Nostr key, with multi-account support.
 - Runs in the browser and on Android through Capacitor.
 
-Next on its roadmap is its own server, so a home project can link to its FiatLife budget and its
-TimeStamp timeline.
+Next on its roadmap is its own server, so a home project can show what was paid for it in FiatLife
+next to its own budget, and link to its TimeStamp timeline.
