@@ -3,8 +3,19 @@ title: Connect your phone to your Start9 server
 tagline: Two one-time jobs, and then the phone apps can talk to your server at home and away.
 ---
 
-The apps here keep their data on your own [Start9](https://start9.com) server, so your phone has
-to be able to do two things before an app can sign in:
+<h2 id="what">What is Start9?</h2>
+
+[Start9](https://start9.com) makes StartOS, a free, open-source operating system that turns a small
+computer at home into your own private server. You pick apps from its marketplace and run
+everything from a web browser. Your data sits on a machine you own instead of in a company's cloud.
+
+You can [buy a server](https://start9.com/server-one) with StartOS already on it, or
+[install it yourself](https://start9.com/software/startos) on a spare PC, laptop or Raspberry Pi 4.
+
+<h2 id="start">What your phone needs</h2>
+
+The apps here keep their data on your Start9 server, so your phone has to be able to do two things
+before an app can sign in:
 
 1. **[Trust your server's certificate](#root-ca).** Your server signs its own `https://` addresses.
    Until the phone trusts it, the apps refuse to connect.
