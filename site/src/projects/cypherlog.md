@@ -9,6 +9,7 @@ platforms: [Web, Android]
 stack: [React, TypeScript, Tailwind CSS, Capacitor, Nostr]
 license: MIT
 repo: https://github.com/homebrew-gh/CypherLog
+phoneSetup: true
 ---
 
 Cypher Log keeps track of everything a household maintains: appliances, vehicles, equipment,

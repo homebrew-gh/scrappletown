@@ -2,7 +2,8 @@
 layout: base.njk
 ---
 <article class="wrap narrow project">
-  {%- set cat = (groups | selectattr("id", "equalto", group) | first) if group else null %}
+  {%- set cat = null %}
+  {%- for g in groups %}{% if g.id == group %}{% set cat = g %}{% endif %}{% endfor %}
   <p class="crumb">{% if cat %}<a href="/{{ cat.id }}/">{{ cat.title }}</a>{% else %}<a href="/projects/">Projects</a>{% endif %}</p>
   <h1>{{ title }}</h1>
   {%- if fullName %}<p class="full-name">{{ fullName }}</p>{% endif %}
@@ -28,6 +29,12 @@ layout: base.njk
   <div class="prose">
     {{ content | safe }}
   </div>
+
+  {%- if phoneSetup %}
+  <aside class="callout">
+    <p><strong>Using it with a Start9 server?</strong> Your phone needs to trust the server's certificate and be able to reach it. <a href="/start9/">Connect your phone to your Start9 server →</a></p>
+  </aside>
+  {%- endif %}
 
   {%- set news = collections.stream | taggedProject([page]) %}
   {%- if news.length %}

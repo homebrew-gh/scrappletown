@@ -143,6 +143,12 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .prose pre { background: var(--card); border: 1px solid var(--line); padding: 16px; border-radius: 8px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 1em 0; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.prose h3 { margin: 1.5em 0 0.4em; }
+.guide .prose h2 { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-top: 2em; scroll-margin-top: 16px; }
+.callout { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 28px 0; }
+.callout p { margin: 0; }
 .post-date { font-family: var(--mono); color: var(--muted); font-size: 0.9rem; }
 .post-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
 

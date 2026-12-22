@@ -33,7 +33,7 @@
         <a href="/{{ g.id }}/"{% if page.url == "/" + g.id + "/" or group == g.id %} aria-current="page"{% endif %}>{{ g.title }}</a>
         {%- endfor %}
         <span class="nav-sep" aria-hidden="true"></span>
-        {%- for item in [["Blog", "/blog/"], ["About", "/about/"]] %}
+        {%- for item in [["Start9", "/start9/"], ["Blog", "/blog/"], ["About", "/about/"]] %}
         <a href="{{ item[1] }}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
         {%- endfor %}
       </nav>

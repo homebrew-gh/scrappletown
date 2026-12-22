@@ -30,6 +30,7 @@ without looking like one: the projects by category, and a running feed of posts 
 | `/projects/` | All categories on one page |
 | `/projects/<slug>/` | Status, platforms, stack, license, links to source / release / website, a screenshot, a short write-up, and news tagged with it |
 | `/suite/` | How the homebrew apps fit together |
+| `/start9/` | Phone setup for the apps: trusting the server's root CA, StartTunnel, and which address to use; linked from the menu and the phone apps' pages |
 | `/blog/`, `/blog/<slug>/`, `/updates/<slug>/` | Every post and update; drafts preview locally only |
 | `/about/` | Who I am, how to reach me, what I work with; experience and education appear only if filled in |
 | `/feed.xml` | Atom feed of posts and updates |
