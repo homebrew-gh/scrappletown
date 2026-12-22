@@ -10,6 +10,7 @@ stack: [Kotlin, Jetpack Compose, Rust]
 license: MIT
 repo: https://github.com/homebrew-gh/fiatlife
 releases: https://github.com/homebrew-gh/fiatlife/releases/latest
+phoneSetup: true
 ---
 
 FiatLife is a privacy-first finance tracker: an Android app plus a web app backed by a Rust

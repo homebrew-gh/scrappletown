@@ -1,0 +1,5 @@
+{
+  "layout": "guide.njk",
+  "permalink": "/start9/",
+  "description": "How to connect the phone apps to your Start9 server: trust its root certificate, then set up StartTunnel to reach it from anywhere."
+}

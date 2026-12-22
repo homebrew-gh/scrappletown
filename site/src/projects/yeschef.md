@@ -13,6 +13,7 @@ website: https://zapstore.dev
 websiteLabel: Get it on Zapstore
 image: /assets/img/yeschef-shopping.png
 imageAlt: YesChef shopping list sorted by aisle
+phoneSetup: true
 ---
 
 YesChef puts your [Mealie](https://mealie.io) recipes, meal plan and shopping lists on an Android

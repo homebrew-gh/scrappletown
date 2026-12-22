@@ -11,6 +11,7 @@ stack: [Kotlin, Jetpack Compose, Rust, Nostr]
 license: MIT
 repo: https://github.com/homebrew-gh/EnergyRadianceVitality
 releases: https://github.com/homebrew-gh/EnergyRadianceVitality/releases/latest
+phoneSetup: true
 ---
 
 ERV (Energy Radiance Vitality) captures daily health data on your phone and keeps it there by

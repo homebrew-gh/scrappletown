@@ -113,7 +113,19 @@ collections:
       - { name: websiteLabel, label: Website link text, widget: string, required: false }
       - { name: image, label: Screenshot, widget: image, required: false }
       - { name: imageAlt, label: Screenshot description, widget: string, required: false }
+      - { name: phoneSetup, label: Link to the Start9 phone setup guide, widget: boolean, default: false, required: false }
       - { name: body, label: Write-up, widget: markdown }
+
+  - name: guides
+    label: Guides
+    files:
+      - name: start9
+        label: Start9 phone setup
+        file: site/src/start9.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: tagline, label: Intro line, widget: string }
+          - { name: body, label: Guide, widget: markdown }
 
   - name: settings
     label: Site settings
