@@ -134,6 +134,11 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .facts dd { margin: 0; }
 .shot { margin: 24px 0; }
 .shot img { max-height: 520px; border-radius: 18px; border: 1px solid var(--line); }
+.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; }
+.shots figure { margin: 0; grid-column: span 6; }
+.shots figure.phone { grid-column: span 2; }
+.shots img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.shots figcaption { color: var(--muted); font-size: 0.92rem; line-height: 1.4; margin-top: 8px; }
 
 /* Prose (posts and project bodies) */
 .prose { font-size: 1.06rem; }

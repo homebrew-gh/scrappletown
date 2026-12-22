@@ -113,6 +113,16 @@ collections:
       - { name: websiteLabel, label: Website link text, widget: string, required: false }
       - { name: image, label: Screenshot, widget: image, required: false }
       - { name: imageAlt, label: Screenshot description, widget: string, required: false }
+      - name: screenshots
+        label: More screenshots
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Screenshot, widget: image }
+          - { name: alt, label: Description, widget: string }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: phone, label: Phone screen (three to a row), widget: boolean, default: false, required: false }
+      - { name: screenshotsNote, label: Note above the screenshots, widget: string, required: false }
       - { name: phoneSetup, label: Link to the Start9 phone setup guide, widget: boolean, default: false, required: false }
       - { name: body, label: Write-up, widget: markdown }
 

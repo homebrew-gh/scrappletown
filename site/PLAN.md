@@ -55,7 +55,7 @@ Left out for now: shrincs.review (a fork; add it if it should count as mine).
       `src/_data/about.json`. Check the skills list.
 - [ ] Nostr: add my npub link to `site.json`.
 - [ ] Read the two posts; publish or rewrite the draft on moving off relays.
-- [ ] Screenshots for FiatLife, ERV, Cypher Log and TailWatcher (`image:` in each project file).
+- [ ] Screenshots for ERV, Cypher Log and TailWatcher (`image:` in each project file).
 
 ## Next (v2)
 

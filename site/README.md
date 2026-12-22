@@ -70,6 +70,8 @@ repo: https://github.com/…
 releases: https://github.com/…/releases/latest   # optional
 website: https://…                                # optional, with websiteLabel
 image: /assets/img/….png                          # optional screenshot, with imageAlt
+screenshots:                                      # optional gallery below the write-up
+  - { image: /assets/img/….webp, alt: …, caption: …, phone: true }   # phone: three to a row
 ```
 
 Leave out `repo` for projects whose source isn't public yet.
