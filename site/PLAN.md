@@ -40,7 +40,7 @@ without looking like one: the projects by category, and a running feed of posts 
 Categories:
 
 - **Health:** ERV, YesChef, Mealie for StartOS
-- **Finance:** FiatLife, NoMoXcel (source not public yet)
+- **Finance:** FiatLife, NoMoXcel
 - **Aviation:** TailWatcher, GatherFlights (RogerUp Labs)
 - **Home:** Cypher Log
 - **Memories:** TimeStamp (planning)

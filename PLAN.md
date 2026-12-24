@@ -86,7 +86,7 @@ sealed.
 | App | Owns | Links to | Shows from other apps | Stack today |
 |-----|------|----------|-----------------------|-------------|
 | **FiatLife** | Income, bills, debts, budgets (including home-project budgets), net worth, goals | NoMoXcel wallets; CypherLog projects a budget belongs to | NoMoXcel BTC totals and cost basis; CypherLog project cards | Android (Kotlin) + web app with a Rust server; data on relays, attachments on Blossom |
-| **NoMoXcel** | Bitcoin buys, UTXOs, cost basis (BTC-only accounting) | — | — (provides totals to FiatLife) | Android, Linux (Rust) and web app with a Rust server; metadata on relays |
+| **NoMoXcel** | Bitcoin buys, UTXOs, cost basis (BTC-only accounting) | — | — (provides totals to FiatLife) | Android (Kotlin) + web app with a Rust server; data in its own SQLite database |
 | **CypherLog** | Property, rooms, appliances, vehicles, equipment (including gym gear), maintenance schedules, warranties, service providers, projects and tasks, pets | FiatLife budgets; TimeStamp events; ERV (equipment use) | Budget cards; a project's timeline from TimeStamp | React web app + Android (Capacitor), Nostr only, no server |
 | **ERV** | Health logs, workouts, sensor data, health metrics | CypherLog equipment; Mealie meals | Equipment cards; meal and nutrition cards | Android (Kotlin, local first) + web app with a Rust server; optional relay sync |
 | **TimeStamp** | Dated history: diary entries, recordings, photos and documents, sealed and kept for good | Anything (as context for an entry) | Cards of the records an entry links to | Planned: Go + SQLite + plain folders (`SCHEMA.md` in its own repo) |

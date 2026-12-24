@@ -130,6 +130,7 @@ best kept for home Wi-Fi, because many phones can't look those names up over a V
 | App | Service on your server | What to know |
 |---|---|---|
 | [FiatLife](/projects/fiatlife/) | FiatLife | Needs an `https://` address. |
+| [NoMoXcel](/projects/nomoxcel/) | NoMoXcel | Needs an `https://` address. |
 | [Cypher Log](/projects/cypherlog/) | CypherLog | Needs an `https://` address. |
 | [YesChef](/projects/yeschef/) | [Mealie](/projects/mealie-startos/) | Use the address of Mealie's web interface. |
 | [ERV](/projects/erv/) | Your Nostr relay | Sync is optional. ERV doesn't use the installed certificate: turn on **Self-signed LAN certificate** in its relay settings instead. |
