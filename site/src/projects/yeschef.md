@@ -10,8 +10,6 @@ stack: [Kotlin, Jetpack Compose]
 license: MIT
 repo: https://github.com/homebrew-gh/yeschef
 releases: https://github.com/homebrew-gh/yeschef/releases/latest
-website: https://zapstore.dev
-websiteLabel: Get it on Zapstore
 image: /assets/img/yeschef/tablet-cook-mode.webp
 imageAlt: Cook mode on a tablet, with the lasagna's ingredients on the left, large-text steps on the right, and three labelled timers along the bottom
 screenshotsNote: The recipes and lists in these pictures are samples. Your own recipe photos show where the chef's hats are.
