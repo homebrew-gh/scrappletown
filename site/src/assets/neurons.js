@@ -11,7 +11,7 @@
 
   const grow = () => {
     const main = document.querySelector('main'), foot = document.querySelector('.site-footer'); if (!main || !foot) return;
-    const o = document.body.getBoundingClientRect(), W = document.documentElement.clientWidth, top = main.getBoundingClientRect().top - o.top, H = Math.floor(foot.getBoundingClientRect().top - o.top - top), page = main.querySelector('h1')?.textContent || '';
+    const o = document.body.getBoundingClientRect(), W = document.documentElement.clientWidth, top = document.querySelector('.site-header').getBoundingClientRect().bottom - o.top, H = Math.floor(foot.getBoundingClientRect().top - o.top - top), page = main.querySelector('h1')?.textContent || '';
     const key = [W, H, top, page].join(); if (key === was) return; was = key;
     svg.replaceChildren(); cells = []; signals = []; over = null;
     svg.style.top = top + 'px'; svg.setAttribute('width', W); svg.setAttribute('height', H);
