@@ -77,6 +77,10 @@ body { position: relative; }
 .neurons .lit { opacity: 0.6; transition-duration: 0.12s; }
 .neurons .lit .nucleus { fill: var(--accent); opacity: 1; transition-duration: 0.12s; }
 .neurons .signal { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+/* Firing by itself, with no cursor: dimmer, and it swells instead of flashing */
+.neurons .lit.soft { opacity: 0.38; transition-duration: 0.5s; }
+.neurons .lit.soft .nucleus { transition-duration: 0.5s; }
+.neurons .signal.soft { opacity: 0.45; }
 
 /* Shared pieces */
 .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1em; max-width: 40em; }

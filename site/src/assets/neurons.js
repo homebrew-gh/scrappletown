@@ -2,13 +2,14 @@
 // They are drawn after stained tissue under a microscope: a cell body, dendrites that branch and
 // taper to hairs, and one long thin axon that ends in small knobs beside another cell.
 // They stand still. Pointing at one sometimes makes it fire, and the signal runs down its axon to the next.
+// Now and then one in view fires by itself, more quietly, so the page feels alive without a cursor.
 {
   const NS = 'http://www.w3.org/2000/svg', C = 8, TAU = Math.PI * 2;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const isStill = () => still.matches || document.documentElement.classList.contains('calm');
   const el = (n, c, parent) => { const e = document.createElementNS(NS, n); if (c) e.setAttribute('class', c); parent?.append(e); return e; };
   const svg = el('svg', 'neurons'); svg.setAttribute('aria-hidden', 'true'); document.body.prepend(svg);
-  let cells = [], was = '', count = 0;
+  let cells = [], was = '', count = 0, last = -1e9;
 
   // Same page, same pattern: random numbers are seeded by page and position.
   const seeded = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
@@ -167,15 +168,23 @@
     had.forEach(n => n.remove()); svg.querySelectorAll('.signal').forEach(n => n.remove()); cells = all; over = null;
   };
 
-  const light = c => { c.g.classList.add('lit'); clearTimeout(c.off); c.off = setTimeout(() => c.g.classList.remove('lit'), 700); };
+  const light = (c, soft) => { c.g.classList.toggle('soft', !!soft); c.g.classList.add('lit'); clearTimeout(c.off); c.off = setTimeout(() => c.g.classList.remove('lit'), 700); };
   // A pulse slides down the axon and wakes the next cell. It travels at most four cells, then dies out.
-  const fire = (c, hops) => {
-    const now = performance.now(); if (now - (c.last || -1e9) < 3000) return; c.last = now; light(c);
+  const fire = (c, hops, soft) => {
+    const now = performance.now(); if (now - (c.last || -1e9) < 3000) return; c.last = last = now; light(c, soft);
     if (isStill() || !hops || !c.to || !c.g.isConnected) return;
-    const s = el('path', 'signal', svg); s.setAttribute('d', c.route); const L = s.getTotalLength(), P = 26; s.style.strokeDasharray = `${P} ${L + P}`;
+    const s = el('path', soft ? 'signal soft' : 'signal', svg); s.setAttribute('d', c.route); const L = s.getTotalLength(), P = 26; s.style.strokeDasharray = `${P} ${L + P}`;
     const run = s.animate({ strokeDashoffset: [P, -L] }, { duration: 260 + L * 3.6, easing: 'linear', delay: 90, fill: 'both' });
-    run.onfinish = () => { const on = s.isConnected; s.remove(); if (on && Math.random() < .8) fire(c.to, hops - 1); };
+    run.onfinish = () => { const on = s.isConnected; s.remove(); if (on && Math.random() < .8) fire(c.to, hops - 1, soft); };
   };
+  // By itself: one cell at a time, every 12 to 28 seconds, one short hop. Not while the cursor is setting them off.
+  const idle = () => {
+    setTimeout(idle, 12000 + Math.random() * 16000);
+    if (document.hidden || isStill() || performance.now() - last < 8000) return;
+    const o = svg.getBoundingClientRect(), seen = c => c.x + o.left > 0 && c.x + o.left < innerWidth && c.y + o.top > 70 && c.y + o.top < innerHeight;
+    const near = cells.filter(seen), pairs = near.filter(c => c.to && seen(c.to)), ready = pairs.length ? pairs : near; if (ready.length) fire(ready[Math.floor(Math.random() * ready.length)], 1, true);
+  };
+  setTimeout(idle, 5000);
   // About two in five visits set one off, and never more than three misses in a row.
   let px = -1, py = -1, over = null, misses = 0;
   const touch = e => {
