@@ -8,6 +8,7 @@
   --accent: #c8421f;
   --accent-ink: #fff;
   --leaf: #4f7a35;
+  --cell: 0.22;
   --chip: #ede4d2;
   --radius: 12px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -24,6 +25,7 @@
     --accent: #f0714c;
     --accent-ink: #151b18;
     --leaf: #9cc47a;
+    --cell: 0.17;
     --chip: #26302b;
   }
 }
@@ -67,16 +69,14 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 /* Neurons (neurons.js): a faint background that grows only where there are no words */
 body { position: relative; }
 .site-header, main, .site-footer { position: relative; z-index: 1; }
-.neurons { position: absolute; left: 0; z-index: 0; pointer-events: none; overflow: hidden; --faint: 0.16; }
-.neurons path { fill: none; stroke: var(--leaf); stroke-linecap: round; stroke-linejoin: round; }
-.neurons g { opacity: var(--faint); transition: opacity 0.9s; }
-.neurons g.lit { opacity: 0.7; transition-duration: 0.12s; }
-.neurons .lit .soma { fill: var(--accent); stroke: var(--accent); }
-.neurons .d0 { stroke-width: 1.5; } .neurons .d1 { stroke-width: 1; } .neurons .d2 { stroke-width: 0.7; }
-.neurons .soma { fill: var(--leaf); stroke-width: 0.5; }
-.neurons .axon { stroke-width: 0.8; opacity: calc(var(--faint) * 0.8); transition: opacity 0.6s; }
-.neurons .axon.lit { opacity: 0.45; }
-.neurons .signal { fill: var(--accent); opacity: 0.85; }
+.neurons { position: absolute; left: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.neurons stop { stop-color: var(--leaf); }
+.neurons .cell { opacity: var(--cell); transition: opacity 1.6s ease-out; }
+.neurons .back { opacity: calc(var(--cell) * 0.65); }
+.neurons .nucleus { fill: var(--paper); opacity: 0.6; transition: fill 1.6s ease-out, opacity 1.6s ease-out; }
+.neurons .lit { opacity: 0.6; transition-duration: 0.12s; }
+.neurons .lit .nucleus { fill: var(--accent); opacity: 1; transition-duration: 0.12s; }
+.neurons .signal { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
 
 /* Shared pieces */
 .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1em; max-width: 40em; }
