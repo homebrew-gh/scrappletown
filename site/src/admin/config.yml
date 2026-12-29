@@ -138,6 +138,13 @@ collections:
           - { name: title, label: Title, widget: string }
           - { name: tagline, label: Intro line, widget: string }
           - { name: body, label: Guide, widget: markdown }
+      - name: home-lab
+        label: Home lab
+        file: site/src/home-lab.md
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: tagline, label: Intro line, widget: string }
+          - { name: body, label: Write-up, widget: markdown, hint: The rack drawing above it is site/src/_includes/rack.svg. }
 
   - name: settings
     label: Site settings

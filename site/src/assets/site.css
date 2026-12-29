@@ -197,6 +197,25 @@ main { flex: 1 0 auto; }
 .post-date { font-family: var(--mono); color: var(--muted); font-size: 0.9rem; }
 .post-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); }
 
+/* Home lab: the cabinet drawing (rack.svg) beside its notes */
+.rack { display: grid; grid-template-columns: minmax(0, 346px) minmax(0, 1fr); gap: 32px; align-items: center; margin: 24px 0 0; }
+.rack svg { display: block; width: 100%; height: auto; }
+.rack text { font: 600 14px var(--font); fill: var(--ink); text-anchor: middle; }
+.rack .unit { font: 11px var(--mono); fill: var(--muted); text-anchor: end; }
+.rack .cabinet { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.rack .shelf { stroke: var(--ink); stroke-width: 2; }
+.rack rect.have { fill: var(--chip); stroke: var(--muted); }
+.rack rect.coming { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.rack p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.rack .rack-key { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink); }
+.rack-key i { display: inline-block; width: 22px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
+.rack-key .have { background: var(--chip); border: 1px solid var(--muted); }
+.rack-key .coming { border: 1.5px dashed var(--accent); }
+.rack dl { margin: 18px 0; }
+.rack dl div { padding: 10px 0; border-top: 1px solid var(--line); }
+.rack dt { font-weight: 600; }
+.rack dd { margin: 0; }
+
 /* Blog list */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list li { padding: 14px 0; border-bottom: 1px dashed var(--line); }
@@ -224,6 +243,10 @@ main { flex: 1 0 auto; }
   .app.no-shot > .app-points li:first-child { border-top: 1px solid var(--line); }
   .home-cols { grid-template-columns: 1fr; gap: 24px; }
   .working-on { position: static; order: -1; }
+}
+@media (max-width: 640px) {
+  .rack { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rack svg { max-width: 380px; }
 }
 @media (max-width: 560px) {
   .skills div { grid-template-columns: 1fr; gap: 0; }

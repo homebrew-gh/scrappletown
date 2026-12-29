@@ -1,0 +1,38 @@
+<svg viewBox="0 0 346 626" role="img" aria-labelledby="rack-title">
+  <title id="rack-title">Front view of the 18-unit cabinet. From the top: main switch, cable pass-through, second switch, patch panel, router beside Home Assistant, power strip, then the Framework Desktop, Mac mini and Start9 server on one shelf, and network storage with a backup drive at the bottom. A battery backup stands outside, beside the cabinet.</title>
+  <rect class="cabinet" x="25" y="2" width="316" height="554" rx="8"/>
+  <text class="unit" x="16" y="27">18</text>
+  <text class="unit" x="16" y="57">17</text>
+  <text class="unit" x="16" y="87">16</text>
+  <text class="unit" x="16" y="117">15</text>
+  <text class="unit" x="16" y="147">14</text>
+  <text class="unit" x="16" y="177">13</text>
+  <text class="unit" x="16" y="207">12</text>
+  <text class="unit" x="16" y="237">11</text>
+  <text class="unit" x="16" y="267">10</text>
+  <text class="unit" x="16" y="297">9</text>
+  <text class="unit" x="16" y="327">8</text>
+  <text class="unit" x="16" y="357">7</text>
+  <text class="unit" x="16" y="387">6</text>
+  <text class="unit" x="16" y="417">5</text>
+  <text class="unit" x="16" y="447">4</text>
+  <text class="unit" x="16" y="477">3</text>
+  <text class="unit" x="16" y="507">2</text>
+  <text class="unit" x="16" y="537">1</text>
+  <rect class="coming" x="34" y="11" width="298" height="24" rx="4"/><text x="183.0" y="27.5">Main switch, 10 gigabit</text>
+  <rect class="have" x="34" y="41" width="298" height="24" rx="4"/><text x="183.0" y="57.5">Cable pass-through</text>
+  <rect class="have" x="34" y="71" width="298" height="24" rx="4"/><text x="183.0" y="87.5">Second switch</text>
+  <rect class="coming" x="34" y="101" width="298" height="24" rx="4"/><text x="183.0" y="117.5">Patch panel</text>
+  <rect class="have" x="46" y="150" width="130" height="36" rx="4"/><text x="111.0" y="172.5">Router</text>
+  <rect class="have" x="200" y="150" width="120" height="36" rx="4"/><text x="260.0" y="172.5">Home Assistant</text>
+  <path class="shelf" d="M26 187H340"/>
+  <rect class="have" x="34" y="191" width="298" height="24" rx="4"/><text x="183.0" y="207.5">Power strip</text>
+  <rect class="coming" x="42" y="244" width="104" height="152" rx="4"/><text x="94.0" y="316">Framework</text><text x="94.0" y="333">Desktop</text>
+  <rect class="have" x="158" y="356" width="80" height="40" rx="4"/><text x="198.0" y="380.5">Mac mini</text>
+  <rect class="have" x="248" y="356" width="82" height="40" rx="4"/><text x="289.0" y="380.5">Start9</text>
+  <path class="shelf" d="M26 397H340"/>
+  <rect class="have" x="42" y="424" width="176" height="122" rx="4"/><text x="130.0" y="481">Network storage</text><text x="130.0" y="498">4 × 8 TB</text>
+  <rect class="have" x="238" y="438" width="76" height="108" rx="4"/><text x="276.0" y="488">Backup</text><text x="276.0" y="505">drive</text>
+  <path class="shelf" d="M26 547H340"/>
+  <rect class="have" x="80" y="570" width="206" height="52" rx="4"/><text x="183.0" y="592">Battery backup</text><text x="183.0" y="609">beside the cabinet</text>
+</svg>

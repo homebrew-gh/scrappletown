@@ -1,0 +1,26 @@
+---
+layout: base.njk
+---
+<article class="wrap narrow guide">
+  <header class="page-head">
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ tagline }}</p>
+  </header>
+
+  <figure class="rack">
+    {% include "rack.svg" %}
+    <figcaption>
+      <p class="rack-key"><span><i class="have"></i>Have it</span> <span><i class="coming"></i>On the way</span></p>
+      <dl>
+        <div><dt>Top</dt><dd>The network gear sits together, so the cables between it stay short. Cables from around the house land on the patch panel.</dd></div>
+        <div><dt>Middle</dt><dd>The computers share a shelf. The Framework stands upright with open space around it so air can move.</dd></div>
+        <div><dt>Bottom</dt><dd>Storage is the heaviest part, so it goes lowest.</dd></div>
+      </dl>
+      <p>The numbers are rack units. Each is 1¾ inches tall.</p>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
