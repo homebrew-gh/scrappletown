@@ -1,6 +1,11 @@
 ---
 title: GatherFlights
 tagline: Everyone's flights on one live arrivals board.
+highlights:
+  - "One invite link for a wedding, a reunion or a team offsite"
+  - "The whole group's flights on a live arrivals board"
+  - "Pay per trip, with no subscription"
+  - "Private by design"
 group: aviation
 order: 21
 featured: false

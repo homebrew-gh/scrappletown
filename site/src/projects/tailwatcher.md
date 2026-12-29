@@ -1,6 +1,11 @@
 ---
 title: TailWatcher
 tagline: Takeoff and landing alerts for the flights your family cares about.
+highlights:
+  - "Push alerts when a plane takes off or lands, for any airline or aircraft"
+  - "A heads-up when the plane flying in for your trip is running late"
+  - "Family accounts, so each person follows their own flights"
+  - "Add a flight or tail number on the web or by text message"
 group: aviation
 order: 20
 featured: true

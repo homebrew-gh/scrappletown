@@ -1,6 +1,10 @@
 ---
 title: Cypher Log
 tagline: Your home, vehicles, pets, maintenance and projects, on a server you own.
+highlights:
+  - "Maintenance by date, mileage or engine hours, with receipts attached"
+  - "Vehicles, pets and appliances, each with its own records and reminders"
+  - "A printable sheet for the house and pet sitter"
 group: home
 order: 3
 featured: true

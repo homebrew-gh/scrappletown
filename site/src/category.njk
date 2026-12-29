@@ -16,9 +16,9 @@ eleventyComputed:
     <p class="lede">{{ g.blurb }}</p>
   </header>
   {%- set items = collections.projects | where("group", g.id) %}
-  <div class="grid">
+  <div class="apps">
     {%- for p in items %}
-    {% include "project-card.njk" %}
+    {% include "app-row.njk" %}
     {%- endfor %}
   </div>
   {%- set related = collections.stream | taggedProject(items) %}

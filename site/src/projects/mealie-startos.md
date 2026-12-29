@@ -1,6 +1,10 @@
 ---
 title: Mealie for StartOS
 tagline: Mealie packaged for StartOS, with an optional AI connector over MCP.
+highlights:
+  - "The stock Mealie recipe manager, not a fork, for x86 and ARM servers"
+  - "An optional connector lets an AI assistant search recipes, plan meals and build shopping lists"
+  - "Cleaner ingredient parsing, so “peanut butter” is never matched to “butter”"
 group: health
 order: 11
 featured: false

@@ -1,0 +1,31 @@
+{#- One app on its category page: words on the left, pictures on the right. Without a screenshot, the highlights take the right side. -#}
+{%- set d = p.data %}
+{%- set phone = null %}
+{%- for s in d.screenshots %}{% if s.phone and not phone %}{% set phone = s %}{% endif %}{% endfor %}
+<article class="app{% if not d.image %} no-shot{% endif %}">
+  <div class="app-words">
+    <h2><a href="{{ p.url }}">{{ d.title }}</a></h2>
+    <p class="app-tagline">{{ d.tagline }}</p>
+    <ul class="meta" aria-label="Details">
+      {%- if d.status %}<li class="status">{{ d.status }}</li>{% endif %}
+      {%- for plat in d.platforms %}<li>{{ plat }}</li>{% endfor %}
+    </ul>
+    {%- if d.image and d.highlights %}
+    <ul class="app-points">{% for h in d.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    {%- endif %}
+    <p class="app-links">
+      <a class="button" href="{{ p.url }}" aria-label="Learn more about {{ d.title }}">Learn more</a>
+      {%- if d.website %}<a href="{{ d.website }}">{{ d.websiteLabel or "Website" }}</a>{% endif %}
+      {%- if d.releases %}<a href="{{ d.releases }}">Download</a>{% endif %}
+      {%- if d.repo %}<a href="{{ d.repo }}">Source</a>{% endif %}
+    </p>
+  </div>
+  {%- if d.image %}
+  <a class="app-shots{% if phone %} with-phone{% endif %}" href="{{ p.url }}" tabindex="-1">
+    <img src="{{ d.image }}" alt="{{ d.imageAlt }}">
+    {%- if phone %}<img class="app-phone" src="{{ phone.image }}" alt="{{ phone.alt }}">{% endif %}
+  </a>
+  {%- elif d.highlights %}
+  <ul class="app-points">{% for h in d.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+  {%- endif %}
+</article>

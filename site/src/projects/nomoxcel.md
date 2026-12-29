@@ -1,6 +1,10 @@
 ---
 title: NoMoXcel
 tagline: What you paid for your bitcoin, coin by coin, on a server you own. No more spreadsheets.
+highlights:
+  - "Match every purchase to the coins it became, and follow them through each move"
+  - "Gains worked out purchase by purchase, ready for Form 8949"
+  - "Records only: it never asks for your keys and can't spend anything"
 group: finance
 order: 2
 featured: true

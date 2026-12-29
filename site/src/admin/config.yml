@@ -92,6 +92,7 @@ collections:
       - { name: title, label: Name, widget: string }
       - { name: fullName, label: Full name, widget: string, required: false, hint: Only if the name is an abbreviation. }
       - { name: tagline, label: Tagline, widget: string, hint: One line for the cards. }
+      - { name: highlights, label: Highlights, widget: list, required: false, field: { name: highlight, label: Highlight, widget: string }, hint: "Three or four short points for the category page. Without a screenshot, they take its place." }
       - name: group
         label: Category
         widget: select

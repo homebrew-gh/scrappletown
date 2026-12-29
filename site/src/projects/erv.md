@@ -2,6 +2,10 @@
 title: ERV
 fullName: Energy Radiance Vitality
 tagline: Your workouts, cardio, recovery and health logs, on a server you own.
+highlights:
+  - "Build workouts on the web, then run them live on your phone with rest timers"
+  - "Logs for sauna, cold plunge, fasting, sleep, supplements and stretching"
+  - "A radar chart shows how far you are from the next fitness tier"
 group: health
 order: 2
 featured: true

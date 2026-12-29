@@ -1,6 +1,10 @@
 ---
 title: YesChef
 tagline: Recipes, meal plan, shopping lists and a hands-on cook mode for Android, on your own Mealie server.
+highlights:
+  - "Add a recipe from a link or a photo of a cookbook page"
+  - "One shopping list, sorted by aisle and tagged by recipe"
+  - "Cook mode with large text and timers built into the steps"
 group: health
 order: 10
 featured: true
