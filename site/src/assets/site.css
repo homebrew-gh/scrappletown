@@ -59,10 +59,19 @@ nav { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
 nav a { color: var(--ink); text-decoration: none; padding: 5px 11px; border-radius: 999px; font-size: 0.97rem; }
 nav a:hover { background: var(--chip); }
 nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
-.site-footer { border-top: 1px solid var(--line); margin-top: 72px; color: var(--muted); font-size: 0.95rem; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 28px; }
 .footer-row p { margin: 0; }
 .footer-links { display: flex; gap: 16px; }
+
+/* Banknote engraving (banknote.js): drawn only in space that holds no words */
+main { position: relative; display: flow-root; }
+.note { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero, .foot-band { position: relative; overflow: hidden; }
+.hero::after { content: ""; display: block; height: clamp(120px, 17vw, 210px); }
+.page-note { position: absolute; inset: 0 0 auto; height: 480px; max-height: 100%; overflow: hidden; pointer-events: none; }
+main > .wrap, .hero > .intro { position: relative; z-index: 1; }
+.foot-band { height: clamp(90px, 11vw, 140px); margin-top: 56px; }
 
 /* Shared pieces */
 .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1em; max-width: 40em; }
@@ -198,7 +207,7 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 @media print {
   :root { --paper: #fff; --ink: #000; --muted: #333; --accent: #000; --line: #bbb; }
   body { font-size: 11pt; }
-  .site-header, .site-footer, .no-print, .skip { display: none; }
+  .site-header, .site-footer, .no-print, .skip, .note, .foot-band, .hero::after { display: none; }
   .page-head { padding-top: 0; }
   a { color: inherit; text-decoration: none; }
 }
