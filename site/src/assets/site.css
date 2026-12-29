@@ -205,13 +205,8 @@ main { flex: 1 0 auto; }
 .rack .cabinet { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
 .rack .shelf { stroke: var(--ink); stroke-width: 2; }
 .rack rect.have { fill: var(--chip); stroke: var(--muted); }
-.rack rect.coming { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .rack p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.rack .rack-key { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink); }
-.rack-key i { display: inline-block; width: 22px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -1px; }
-.rack-key .have { background: var(--chip); border: 1px solid var(--muted); }
-.rack-key .coming { border: 1.5px dashed var(--accent); }
-.rack dl { margin: 18px 0; }
+.rack dl { margin: 0 0 18px; }
 .rack dl div { padding: 10px 0; border-top: 1px solid var(--line); }
 .rack dt { font-weight: 600; }
 .rack dd { margin: 0; }
