@@ -62,6 +62,8 @@
   };
 
   const move = e => {
+    // Browsers also report a resting pointer after a scroll: ignore those.
+    if (e.type === 'pointermove' && e.clientX === m.tx && e.clientY === m.ty) return;
     if (m.k < .02) { m.x = e.clientX; m.y = e.clientY; }
     // A sweep past a seal spins it, like brushing a wheel.
     if (e.pointerType === 'mouse') for (const b of bands) if (b.seal) {
