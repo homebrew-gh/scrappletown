@@ -4,11 +4,12 @@ tagline: What you paid for your bitcoin, coin by coin, on a server you own. No m
 group: finance
 order: 2
 featured: true
-status: In use
+status: Released
 platforms: [Android, Web, StartOS]
 stack: [Rust, SQLite, React, TypeScript, Kotlin, Jetpack Compose]
 license: MIT
 repo: https://github.com/homebrew-gh/nomoxcel
+releases: https://github.com/homebrew-gh/nomoxcel/releases/latest
 image: /assets/img/nomoxcel/home.webp
 imageAlt: NoMoXcel's home screen, with what the bitcoin is worth today, what it cost, the average price paid and the yearly return
 screenshotsNote: The purchases, coins and wallets in these pictures are made up. Only the bitcoin prices are real.
@@ -68,5 +69,6 @@ The Android app keeps an encrypted copy to read offline, and saves simple edits 
 the server. Sign in with a username and password, or with a Nostr key that stays in your signer.
 
 NoMoXcel used to keep its records on a Nostr relay. Now they live in a database on your server, and
-an export from the old version can be imported. There's no ready-made download yet: the source is on
-GitHub, with steps to build the StartOS package yourself.
+an export from the old version can be imported. The
+[latest release](https://github.com/homebrew-gh/nomoxcel/releases/latest) has the StartOS package,
+for x86 and arm servers, and the Android app.
