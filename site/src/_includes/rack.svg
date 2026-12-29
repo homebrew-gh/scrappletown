@@ -19,15 +19,15 @@
   <text class="unit" x="16" y="477">3</text>
   <text class="unit" x="16" y="507">2</text>
   <text class="unit" x="16" y="537">1</text>
-  <rect class="coming" x="34" y="11" width="298" height="24" rx="4"/><text x="183.0" y="27.5">Main switch, 10 gigabit</text>
+  <rect class="have" x="34" y="11" width="298" height="24" rx="4"/><text x="183.0" y="27.5">Main switch, 10 gigabit</text>
   <rect class="have" x="34" y="41" width="298" height="24" rx="4"/><text x="183.0" y="57.5">Cable pass-through</text>
   <rect class="have" x="34" y="71" width="298" height="24" rx="4"/><text x="183.0" y="87.5">Second switch</text>
-  <rect class="coming" x="34" y="101" width="298" height="24" rx="4"/><text x="183.0" y="117.5">Patch panel</text>
+  <rect class="have" x="34" y="101" width="298" height="24" rx="4"/><text x="183.0" y="117.5">Patch panel</text>
   <rect class="have" x="46" y="150" width="130" height="36" rx="4"/><text x="111.0" y="172.5">Router</text>
   <rect class="have" x="200" y="150" width="120" height="36" rx="4"/><text x="260.0" y="172.5">Home Assistant</text>
   <path class="shelf" d="M26 187H340"/>
   <rect class="have" x="34" y="191" width="298" height="24" rx="4"/><text x="183.0" y="207.5">Power strip</text>
-  <rect class="coming" x="42" y="244" width="104" height="152" rx="4"/><text x="94.0" y="316">Framework</text><text x="94.0" y="333">Desktop</text>
+  <rect class="have" x="42" y="244" width="104" height="152" rx="4"/><text x="94.0" y="316">Framework</text><text x="94.0" y="333">Desktop</text>
   <rect class="have" x="158" y="356" width="80" height="40" rx="4"/><text x="198.0" y="380.5">Mac mini</text>
   <rect class="have" x="248" y="356" width="82" height="40" rx="4"/><text x="289.0" y="380.5">Start9</text>
   <path class="shelf" d="M26 397H340"/>
