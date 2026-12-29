@@ -1,6 +1,10 @@
 ---
 title: FiatLife
 tagline: Your household's bills, pay, budget, debt and net worth, on a server you own.
+highlights:
+  - "Bills and paydays on one calendar, with what's left after them"
+  - "A household budget, with bank imports if you want them"
+  - "See when you'd be debt free, and what paying extra saves"
 group: finance
 order: 1
 featured: true

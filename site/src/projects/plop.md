@@ -1,6 +1,10 @@
 ---
 title: Plop
 tagline: A self-hosted two-way airlock and dispatch tray between you and your AI agents.
+highlights:
+  - "Share a file or a quick note from any Android app, even offline"
+  - "Tags carry the instructions, so agents know what to do with each job"
+  - "Agents never get keys to your other apps, and money waits for your review"
 group: agents
 order: 1
 featured: true

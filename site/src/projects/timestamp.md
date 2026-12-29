@@ -1,6 +1,11 @@
 ---
 title: TimeStamp
 tagline: A dated, permanent history of your life, sealed and kept for good.
+highlights:
+  - "Everything is kept as plain folders you can open without the app"
+  - "Vague dates are fine: “Summer 1987” sits next to yesterday's photos"
+  - "Sealed copies of the photos and papers that matter"
+  - "Entries link to your home projects and payments in the other apps"
 group: memories
 order: 1
 featured: true
