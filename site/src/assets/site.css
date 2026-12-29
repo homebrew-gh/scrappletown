@@ -70,6 +70,8 @@ main { position: relative; display: flow-root; }
 .hero, .foot-band { position: relative; overflow: hidden; }
 .hero::after { content: ""; display: block; height: clamp(120px, 17vw, 210px); }
 .page-note { position: absolute; inset: 0 0 auto; height: 480px; max-height: 100%; overflow: hidden; pointer-events: none; }
+.side-note { position: absolute; display: none; pointer-events: none; }
+.side-note .note { position: sticky; top: 0; inset-inline: auto; display: block; }
 main > .wrap, .hero > .intro { position: relative; z-index: 1; }
 .foot-band { height: clamp(90px, 11vw, 140px); margin-top: 56px; }
 

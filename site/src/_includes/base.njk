@@ -46,6 +46,8 @@
     {%- set sealGroup = group or (g.id if g and page.url == "/" + g.id + "/") %}
     <div class="page-note"><canvas class="note" data-rosette{% if sealGroup %} data-seal="{{ sealGroup }}" data-print="SCRAPPLETOWN · {{ sealGroup | upper }} · "{% endif %} aria-hidden="true"></canvas></div>
     {%- endif %}
+    <div class="side-note"><canvas class="note" data-side="left" aria-hidden="true"></canvas></div>
+    <div class="side-note"><canvas class="note" data-side="right" aria-hidden="true"></canvas></div>
     {{ content | safe }}
   </main>
 

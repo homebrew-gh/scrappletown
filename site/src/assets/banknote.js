@@ -1,10 +1,11 @@
 // Banknote engraving, drawn only where the page holds no words.
 // canvas.note[data-ribbon]: twisting lines along the bottom of its box. canvas.note[data-rosette]: a lace seal at the right edge.
+// canvas.note[data-side]: a faint ribbon down a page margin. It moves with scrolling, not time, so it is still while someone reads.
 // data-seal picks the seal's pattern (one per category), data-print is its microprint.
 {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
   const m = { x: 0, y: 0, tx: 0, ty: 0, k: 0, seen: -1e9 };
-  let bands = [], leaf, accent, dark, dirty = true, t = 40, spin = 0, vel = 0, last = 0;
+  let bands = [], leaf, accent, dark, dirty = true, t = 40, spin = 0, vel = 0, last = 0, scrolled = -1;
   // Lobes of the outer, inner and centre lace.
   const SEALS = { health: [12, 6, 5], finance: [18, 12, 8], aviation: [24, 3, 3], home: [8, 4, 4], memories: [30, 24, 12] };
   const PRINT = 'IN SCRAPPLE WE TRUST · LEGAL TENDER FOR ALL BREAKFASTS · ';
@@ -34,7 +35,7 @@
 
   const layout = () => {
     const r = Math.min(devicePixelRatio || 1, 2), W = root.clientWidth;
-    bands = [...document.querySelectorAll('canvas.note')].map(cv => {
+    bands = [...document.querySelectorAll('canvas.note:not([data-side])')].map(cv => {
       const box = cv.parentElement, o = box.getBoundingClientRect(), b = { cv, box, c: cv.getContext('2d'), W: o.width, H: o.height, seal: 'rosette' in cv.dataset && W >= 1120, ribbon: 'ribbon' in cv.dataset };
       cv.width = Math.round(b.W * r); cv.height = Math.round(b.H * r); b.c.setTransform(r, 0, 0, r, 0, 0);
       if (!b.W || !b.H) return b;
@@ -46,6 +47,17 @@
       b.lobes = SEALS[cv.dataset.seal] || SEALS.finance; b.print = cv.dataset.print || PRINT;
       return b;
     });
+    // Side ribbons fill the margin from below the seal (or the front page's intro) to the end of the page.
+    const main = document.querySelector('main'), wrap = (main.querySelector('.home-cols') || main.querySelector('.wrap')).getBoundingClientRect(), top = main.getBoundingClientRect().top;
+    const head = bands.find(b => b.cv.closest('main')), start = head ? head.ribbon ? head.H - 40 : head.cy + head.R - 50 : 0;
+    for (const cv of document.querySelectorAll('canvas.note[data-side]')) {
+      const box = cv.parentElement, space = wrap.left - 4, tall = main.clientHeight - start, on = W >= 1120 && space >= 90 && tall > 420;
+      box.style.display = on ? 'block' : 'none'; if (!on) continue;
+      Object.assign(box.style, { top: start + 'px', height: tall + 40 + 'px', width: space + 'px', left: cv.dataset.side === 'left' ? 0 : W - space + 'px' });
+      const H = Math.min(innerHeight, tall + 40); cv.style.height = H + 'px'; cv.width = Math.round(space * r); cv.height = Math.round(H * r);
+      const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
+      bands.push({ cv, box, c, W: space, H, side: cv.dataset.side });
+    }
     dirty = true;
   };
 
@@ -57,6 +69,28 @@
       if (d < b.R * 1.15 && d > 12) vel = Math.max(-2.2, Math.min(2.2, vel + (dx * e.movementY - dy * e.movementX) / (d * d) * .5));
     }
     m.tx = e.clientX; m.ty = e.clientY; m.seen = performance.now();
+  };
+
+  const drawSide = (b, calm) => {
+    const { c, W, H, box, cv } = b, o = box.getBoundingClientRect(), q = cv.getBoundingClientRect(); if (o.bottom < 0 || o.top > innerHeight) return;
+    const left = b.side === 'left', mx = m.x - q.left, my = m.y - q.top, w = Math.min(W * .8, 190), mid = W * .5, down = (q.top - o.top) + (calm ? 0 : scrollY * -.4) + (left ? 700 : 0), N = 13;
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
+    for (const [color, a, ph] of [[leaf, .4, 0], [accent, .3, 2.1]]) {
+      c.beginPath();
+      for (let i = 0; i < N; i++) {
+        const s = i / (N - 1) * 2 - 1;
+        for (let y = -8; y <= H + 8; y += 8) {
+          const v = y + down, x = mid + w * .17 * Math.sin(v / 210 + ph) * Math.cos(v / 560 + ph) + s * w * .27 * Math.sin(v / 260 + ph * 1.7);
+          const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy, k = m.k * 26 * Math.exp(-d2 / 9000) / (Math.sqrt(d2) + 14);
+          y < 0 ? c.moveTo(x + dx * k, y + dy * k) : c.lineTo(x + dx * k, y + dy * k);
+        }
+      }
+      c.strokeStyle = color; c.globalAlpha = dark ? a * .85 : a; c.lineWidth = .8; c.stroke();
+    }
+    // Fade in at the top of the margin and out at its end.
+    const g = c.createLinearGradient(0, o.top - q.top, 0, o.bottom - q.top), f = Math.min(.4, 160 / o.height);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f, '#000'); g.addColorStop(1 - f, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, W, H);
   };
 
   const draw = (b, all) => {
@@ -102,18 +136,18 @@
 
   const loop = now => {
     requestAnimationFrame(loop);
-    if (now - last < 30) return;
+    const moved = scrollY !== scrolled; if (now - last < 30 && !moved) return;
     const dt = Math.min((now - last) / 1000, .1); last = now;
     const calm = still.matches || root.classList.contains('calm');
-    if (calm) { if (!dirty) return; m.k = 0; }
+    if (calm) { if (!dirty && !moved) return; m.k = 0; }
     else {
       t += dt; vel *= Math.exp(-dt * .9); spin += vel * dt;
       m.x += (m.tx - m.x) * Math.min(1, dt * 5); m.y += (m.ty - m.y) * Math.min(1, dt * 5);
       m.k += ((now - m.seen < 4000 ? 1 : 0) - m.k) * Math.min(1, dt * 2.2);
     }
-    dirty = false;
-    // A still page is drawn once, including what is scrolled out of view.
-    for (const b of bands) draw(b, calm);
+    // A still page is drawn once, including what is scrolled out of view. Side ribbons only change on scroll or near the pointer.
+    for (const b of bands) if (!b.side) { if (!calm || dirty) draw(b, calm); } else if (dirty || moved || m.k > .01) drawSide(b, calm);
+    dirty = false; scrolled = scrollY;
   };
 
   colors(); layout(); document.fonts?.ready.then(layout);
