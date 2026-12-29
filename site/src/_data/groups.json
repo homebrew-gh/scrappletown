@@ -23,5 +23,10 @@
     "id": "memories",
     "title": "Memories",
     "blurb": "A dated, permanent record of a life: diary entries, recordings, photos and documents, kept for good."
+  },
+  {
+    "id": "agents",
+    "title": "Agents",
+    "blurb": "Self-hosted bridges and tools for personal AI agents — with clear boundaries and zero keys to your other apps."
   }
 ]
