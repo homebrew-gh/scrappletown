@@ -8,6 +8,7 @@
   --accent: #c8421f;
   --accent-ink: #fff;
   --leaf: #4f7a35;
+  --cell: 0.22;
   --chip: #ede4d2;
   --radius: 12px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -24,6 +25,7 @@
     --accent: #f0714c;
     --accent-ink: #151b18;
     --leaf: #9cc47a;
+    --cell: 0.17;
     --chip: #26302b;
   }
 }
@@ -63,6 +65,22 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 28px; }
 .footer-row p { margin: 0; }
 .footer-links { display: flex; gap: 16px; }
+
+/* Neurons (neurons.js): a faint background that grows only where there are no words */
+body { position: relative; }
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+.neurons { position: absolute; left: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.neurons stop { stop-color: var(--leaf); }
+.neurons .cell { opacity: var(--cell); transition: opacity 1.6s ease-out; }
+.neurons .back { opacity: calc(var(--cell) * 0.65); }
+.neurons .nucleus { fill: var(--paper); opacity: 0.6; transition: fill 1.6s ease-out, opacity 1.6s ease-out; }
+.neurons .lit { opacity: 0.6; transition-duration: 0.12s; }
+.neurons .lit .nucleus { fill: var(--accent); opacity: 1; transition-duration: 0.12s; }
+.neurons .signal { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+/* Firing by itself, with no cursor: dimmer, and it swells instead of flashing */
+.neurons .lit.soft { opacity: 0.38; transition-duration: 0.5s; }
+.neurons .lit.soft .nucleus { transition-duration: 0.5s; }
+.neurons .signal.soft { opacity: 0.45; }
 
 /* Shared pieces */
 .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1em; max-width: 40em; }
@@ -198,7 +216,7 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 @media print {
   :root { --paper: #fff; --ink: #000; --muted: #333; --accent: #000; --line: #bbb; }
   body { font-size: 11pt; }
-  .site-header, .site-footer, .no-print, .skip { display: none; }
+  .site-header, .site-footer, .no-print, .skip, .neurons { display: none; }
   .page-head { padding-top: 0; }
   a { color: inherit; text-decoration: none; }
 }
