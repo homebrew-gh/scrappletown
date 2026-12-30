@@ -46,6 +46,7 @@ screenshots:
     caption: Accounts and debt
     phone: true
 phoneSetup: true
+getStarted: true
 ---
 
 FiatLife answers the everyday money questions: what's due, what's left after bills, where the

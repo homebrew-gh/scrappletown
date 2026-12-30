@@ -28,6 +28,7 @@ screenshots:
     alt: Agents and Safety view featuring the zero-key airlock banner, connected worker and drop-only agent keys, wake webhook controls, and Option A review app URLs
     caption: Zero-key controls, scoped worker vs drop-only agents, and per-app review links
 phoneSetup: true
+getStarted: true
 ---
 
 Plop is a self-hosted dropbox and dispatch tray for working with AI agents without handing them

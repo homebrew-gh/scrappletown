@@ -47,6 +47,7 @@ screenshots:
     caption: Sauna and cold plunge timer
     phone: true
 phoneSetup: true
+getStarted: true
 ---
 
 ERV (Energy Radiance Vitality) tracks the full picture of training and recovery — strength

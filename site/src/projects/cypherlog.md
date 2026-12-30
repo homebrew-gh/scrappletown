@@ -46,6 +46,7 @@ screenshots:
     caption: Pet care trackers
     phone: true
 phoneSetup: true
+getStarted: true
 ---
 
 Cypher Log is for the logistics of owning a home — not smart-home automation, but remembering what
