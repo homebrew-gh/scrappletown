@@ -1,0 +1,18 @@
+---js
+{
+  // The old app list. Gives way to the Projects section (builds.njk) once that goes live.
+  permalink: (data) => data.later ? false : "/projects/",
+  eleventyExcludeFromCollections: true,
+  r: { to: "/software/" }
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page has moved</title>
+  <meta http-equiv="refresh" content="0; url={{ r.to }}">
+  <link rel="canonical" href="{{ r.to | absolute }}">
+</head>
+<body><p>This page has moved. <a href="{{ r.to }}">Go to the new one</a>.</p></body>
+</html>
