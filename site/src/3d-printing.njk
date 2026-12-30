@@ -1,0 +1,12 @@
+---js
+{
+  layout: "base.njk",
+  title: "3D printing",
+  permalink: (data) => data.later ? "/3d-printing/" : false,
+  eleventyExcludeFromCollections: true
+}
+---
+<div class="wrap">
+  <header class="page-head"><h1>3D printing</h1><p class="lede">Things I've designed or printed, with the files so you can print them too.</p></header>
+  <div class="grid examples">{% for ex in examples.prints %}{% include "example.njk" %}{% endfor %}</div>
+</div>

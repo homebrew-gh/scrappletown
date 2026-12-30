@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Top",
+    "note": "The network gear sits together, so the cables between it stay short. Cables from around the house land on the patch panel.",
+    "machines": [
+      { "id": "network", "name": "Switches and patch panel", "short": "Joins everything together", "text": "The workstation, the Mac and the storage meet at the fast main switch, so a large copy never has to squeeze through the router." },
+      { "id": "assistant", "name": "Home Assistant Green", "short": "Looks after the sensors around the house", "text": "Looks after the sensors around the house." }
+    ]
+  },
+  {
+    "title": "Middle",
+    "note": "The computers share a shelf. The Framework stands upright with open space around it so air can move. It shares one desk with the Mac: the right-hand monitor is wired to both, and one keyboard and mouse move between them.",
+    "machines": [
+      { "id": "framework", "name": "Framework Desktop", "short": "Main workstation, and AI models at home", "text": "The main workstation, and the machine for running AI models at home. It has 128 GB of memory, which is what large models need most." },
+      { "id": "mac", "name": "Mac mini", "short": "Builds and tests code for Apple devices", "text": "Builds and tests code for Apple devices. It stays in the cabinet and works without anyone sitting at it." },
+      { "id": "start9", "name": "Start9 Server Pure", "short": "Runs the apps I build", "text": "Already runs the apps I build: [ERV](/projects/erv/), [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/), [Cypher Log](/projects/cypherlog/), [Plop](/projects/plop/), and the [Mealie](/projects/mealie-startos/) server behind [YesChef](/projects/yeschef/). Its system is StartOS. If you're new to it, I wrote a [guide to connecting your phone](/start9/)." }
+    ]
+  },
+  {
+    "title": "Bottom",
+    "note": "Storage is the heaviest part, so it goes lowest.",
+    "machines": [
+      { "id": "storage", "name": "Network storage", "short": "Files, backups and the AI model library", "text": "Holds files, backups and the library of AI models: four 8 TB drives, set up so that one can fail without losing anything. That leaves about 22 TB to use." }
+    ]
+  },
+  {
+    "title": "Beside the cabinet",
+    "note": "",
+    "machines": [
+      { "id": "battery", "name": "Battery backup", "short": "Keeps it running in a power cut", "text": "Carries the rack through a power cut and tells the machines to shut down cleanly before it runs out." }
+    ]
+  }
+]

@@ -1,26 +1,7 @@
 ---
 title: My home lab
-tagline: One 18U cabinet for the machines that build, run and store what I work on. It's still coming together, and this is the plan I'm building to.
+tagline: One 18U cabinet for the machines that build, run and store what I work on.
 ---
-
-<h2 id="machines">What each machine is for</h2>
-
-- **Start9 Server Pure** already runs the apps I build: [ERV](/projects/erv/),
-  [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/),
-  [Cypher Log](/projects/cypherlog/), [Plop](/projects/plop/),
-  [TailWatcher](/projects/tailwatcher/), and the [Mealie](/projects/mealie-startos/) server behind
-  [YesChef](/projects/yeschef/). Its system is StartOS. If you're new to it, I wrote a
-  [guide to connecting your phone](/start9/).
-- **Framework Desktop** is the main workstation, and the machine for running AI models at home. It
-  has 128 GB of memory, which is what large models need most.
-- **Mac mini** builds and tests code for Apple devices. It stays in the cabinet and works without
-  anyone sitting at it.
-- **Home Assistant Green** looks after the sensors around the house.
-- **Network storage** holds files, backups and the library of AI models: four 8 TB drives, set up so
-  that one can fail without losing anything. That leaves about 22 TB to use.
-
-The Framework and the Mac share one desk. The right-hand monitor is wired to both, and one keyboard
-and mouse move between them.
 
 <h2 id="choices">Why it's laid out this way</h2>
 

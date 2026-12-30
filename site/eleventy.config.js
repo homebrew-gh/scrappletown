@@ -1,4 +1,5 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import markdownIt from "markdown-it";
 import { readFileSync } from "node:fs";
 
 const site = JSON.parse(readFileSync("./src/_data/site.json", "utf8"));
@@ -13,6 +14,8 @@ export default function (eleventyConfig) {
     { "node_modules/@sveltia/cms/dist": "admin/cms" },
     { filter: ["**/*.js", "!**/*.map", "!sveltia-cms-sw.js", "!sveltia-cms.mjs"] },
   );
+  // Mockup only: SITE_STAGE=later also builds the 3D printing and Projects sections, with example entries.
+  eleventyConfig.addGlobalData("later", process.env.SITE_STAGE === "later");
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   // Posts with `draft: true` are built by `npm start` (so you can preview them) but left out
@@ -39,6 +42,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("readableDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   );
+  const markdown = markdownIt();
+  eleventyConfig.addFilter("inlineMarkdown", (text) => markdown.renderInline(text));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("where", (items, key, value) => items.filter((i) => i.data[key] === value));

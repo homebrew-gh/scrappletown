@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: Software
+description: Every app Sam is building, by category.
+permalink: /software/
+---
+<div class="wrap">
+  <header class="page-head">
+    <h1>Software</h1>
+    <p class="lede">Every app I'm building, by category. All open source, and most of it runs on a server you own.</p>
+    <p class="jump">{% for g in groups %}<a href="/{{ g.id }}/">{{ g.title }}</a>{% endfor %}</p>
+  </header>
+  {%- for g in groups %}
+  {%- set items = collections.projects | where("group", g.id) %}
+  {%- if items.length %}
+  <section class="section" id="{{ g.id }}">
+    <div class="section-head">
+      <h2><a href="/{{ g.id }}/">{{ g.title }}</a></h2>
+    </div>
+    <p class="group-blurb">{{ g.blurb }}</p>
+    <div class="grid">
+      {%- for p in items %}
+      {% include "project-card.njk" %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+  <section class="section">
+    <div class="section-head"><h2>Set it up</h2></div>
+    <div class="grid">
+      <article class="card"><h3><a href="/get-started/">Get started</a></h3><p>Install your first app on a Start9 server, create your account and make a backup.</p></article>
+      <article class="card"><h3><a href="/start9/">Connect your phone</a></h3><p>Trust your server's certificate and reach it from anywhere.</p></article>
+      <article class="card"><h3><a href="/suite/">How the apps fit together</a></h3><p>The idea that ties them into one suite.</p></article>
+    </div>
+  </section>
+  <section class="section" id="elsewhere">
+    <div class="section-head"><h2>Also from me</h2></div>
+    <p class="group-blurb">Two flight apps that have their own sites.</p>
+    <ul class="elsewhere">
+      {%- for e in elsewhere %}
+      <li><a href="{{ e.url }}">{{ e.title }}</a> <span class="wo-status">{{ e.label }}</span><p>{{ e.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

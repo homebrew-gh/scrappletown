@@ -99,7 +99,6 @@ collections:
         options:
           - { label: Health, value: health }
           - { label: Finance, value: finance }
-          - { label: Aviation, value: aviation }
           - { label: Home, value: home }
           - { label: Memories, value: memories }
           - { label: Agents, value: agents }
@@ -153,6 +152,25 @@ collections:
           - { name: title, label: Title, widget: string }
           - { name: tagline, label: Intro line, widget: string }
           - { name: body, label: Write-up, widget: markdown, hint: The rack drawing above it is site/src/_includes/rack.svg. }
+      - name: lab
+        label: Home lab machines
+        file: site/src/_data/lab.json
+        fields:
+          - name: parts
+            label: Parts of the cabinet
+            widget: list
+            root: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: note, label: Note, widget: text, required: false }
+              - name: machines
+                label: Machines
+                widget: list
+                fields:
+                  - { name: id, label: Id, widget: string, hint: Matches data-m in site/src/_includes/rack.svg. }
+                  - { name: name, label: Name, widget: string }
+                  - { name: short, label: Short line for the front page, widget: string }
+                  - { name: text, label: What it does, widget: text }
 
   - name: settings
     label: Site settings
