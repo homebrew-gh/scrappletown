@@ -99,7 +99,6 @@ collections:
         options:
           - { label: Health, value: health }
           - { label: Finance, value: finance }
-          - { label: Aviation, value: aviation }
           - { label: Home, value: home }
           - { label: Memories, value: memories }
           - { label: Agents, value: agents }

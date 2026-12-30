@@ -138,6 +138,12 @@ main { flex: 1 0 auto; }
 .feed-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px; }
 .feed-cols .stream-item { border-bottom: 0; }
 .photo { display: grid; place-items: center; aspect-ratio: 16 / 9; margin-bottom: 16px; border: 1px dashed var(--muted); border-radius: 8px; color: var(--muted); }
+.elsewhere { list-style: none; margin: 0; padding: 0; }
+.elsewhere li { padding: 12px 0; border-top: 1px solid var(--line); }
+.elsewhere li:first-child { border-top: 0; padding-top: 0; }
+.elsewhere a { font-weight: 600; }
+.elsewhere p { margin: 2px 0 0; color: var(--muted); }
+.wo-status { font: 0.78rem var(--mono); color: var(--leaf); border: 1px solid var(--leaf); border-radius: 5px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
 .examples { margin-top: 20px; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
 nav .quiet { color: var(--muted); }

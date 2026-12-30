@@ -8,7 +8,7 @@ tagline: One 18U cabinet for the machines that build, run and store what I work 
 - **Start9 Server Pure** already runs the apps I build: [ERV](/projects/erv/),
   [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/),
   [Cypher Log](/projects/cypherlog/), [Plop](/projects/plop/),
-  [TailWatcher](/projects/tailwatcher/), and the [Mealie](/projects/mealie-startos/) server behind
+  [TailWatcher](https://tailwatcher.org), and the [Mealie](/projects/mealie-startos/) server behind
   [YesChef](/projects/yeschef/). Its system is StartOS. If you're new to it, I wrote a
   [guide to connecting your phone](/start9/).
 - **Framework Desktop** is the main workstation, and the machine for running AI models at home. It

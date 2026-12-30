@@ -1,0 +1,5 @@
+[
+  { "from": "/aviation/", "to": "/software/#elsewhere" },
+  { "from": "/projects/tailwatcher/", "to": "https://tailwatcher.org" },
+  { "from": "/projects/gatherflights/", "to": "https://gatherflights.com" }
+]

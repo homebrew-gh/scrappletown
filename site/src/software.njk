@@ -34,4 +34,13 @@ permalink: /software/
       <article class="card"><h3><a href="/suite/">How the apps fit together</a></h3><p>The idea that ties them into one suite.</p></article>
     </div>
   </section>
+  <section class="section" id="elsewhere">
+    <div class="section-head"><h2>Also from me</h2></div>
+    <p class="group-blurb">Two flight apps that have their own sites.</p>
+    <ul class="elsewhere">
+      {%- for e in elsewhere %}
+      <li><a href="{{ e.url }}">{{ e.title }}</a> <span class="wo-status">{{ e.label }}</span><p>{{ e.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
 </div>

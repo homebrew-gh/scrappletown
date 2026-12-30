@@ -10,11 +10,6 @@
     "blurb": "Fiat and bitcoin, tracked privately: paychecks, bills, budgets, net worth, buys and UTXOs."
   },
   {
-    "id": "aviation",
-    "title": "Aviation",
-    "blurb": "Flight alerts for families and groups, from free public ADS-B data. Built under RogerUp Labs."
-  },
-  {
     "id": "home",
     "title": "Home",
     "blurb": "Everything a household maintains: appliances, vehicles, warranties, projects and pets."
