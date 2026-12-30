@@ -1,0 +1,6 @@
+<article class="card example">
+  <div class="photo">Your photo here</div>
+  <h3>{{ ex.title }}</h3>
+  <p>{{ ex.text }}</p>
+  <ul class="meta" aria-label="Details"><li class="status">Example</li>{% for m in ex.meta %}<li>{{ m }}</li>{% endfor %}</ul>
+</article>

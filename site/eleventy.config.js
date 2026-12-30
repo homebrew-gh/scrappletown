@@ -13,6 +13,8 @@ export default function (eleventyConfig) {
     { "node_modules/@sveltia/cms/dist": "admin/cms" },
     { filter: ["**/*.js", "!**/*.map", "!sveltia-cms-sw.js", "!sveltia-cms.mjs"] },
   );
+  // Mockup only: SITE_STAGE=later also builds the 3D printing and Projects sections, with example entries.
+  eleventyConfig.addGlobalData("later", process.env.SITE_STAGE === "later");
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   // Posts with `draft: true` are built by `npm start` (so you can preview them) but left out

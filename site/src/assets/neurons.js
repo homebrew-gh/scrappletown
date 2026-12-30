@@ -31,7 +31,7 @@
   // Distance from every spot to the nearest word, card, picture or button.
   const survey = (main, o, top, W, H) => {
     const nx = Math.ceil(W / C), ny = Math.ceil(H / C), far = new Float32Array(nx * ny).fill(999);
-    const rects = [...main.querySelectorAll('.card, .app, .button, .facts, .callout, .section-head, .working-on, .stream-item, .post-footer, h2, img, pre, table, .shot, .shots figure, .rack')].map(n => n.getBoundingClientRect());
+    const rects = [...main.querySelectorAll('.card, .app, .lab-list, .example, .button, .facts, .callout, .section-head, .working-on, .stream-item, .post-footer, h2, img, pre, table, .shot, .shots figure, .rack')].map(n => n.getBoundingClientRect());
     const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), range = document.createRange();
     while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); rects.push(...range.getClientRects()); }
     for (const q of rects) {

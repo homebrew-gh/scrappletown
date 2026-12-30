@@ -19,6 +19,10 @@ layout: base.njk
     </figcaption>
   </figure>
 
+  {%- if later %}
+  <aside class="callout"><p><strong>3D printer, to come.</strong> Once there is one, it gets its place in the drawing and its own entry under the machines below. What it makes goes in <a href="/3d-printing/">3D printing</a>.</p></aside>
+  {%- endif %}
+
   <div class="prose">
     {{ content | safe }}
   </div>

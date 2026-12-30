@@ -1,0 +1,12 @@
+---js
+{
+  layout: "base.njk",
+  title: "Projects",
+  permalink: (data) => data.later ? "/projects/" : false,
+  eleventyExcludeFromCollections: true
+}
+---
+<div class="wrap">
+  <header class="page-head"><h1>Projects</h1><p class="lede">Things I make by hand, around the house and the lab.</p></header>
+  <div class="grid examples">{% for ex in examples.projects %}{% include "example.njk" %}{% endfor %}</div>
+</div>

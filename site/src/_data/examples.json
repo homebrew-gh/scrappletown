@@ -1,0 +1,11 @@
+{
+  "prints": [
+    { "title": "Cable clips for the cabinet", "text": "What it's for, how it turned out, and the file to download.", "meta": ["Material", "Print time", "File"] },
+    { "title": "Shelf bracket", "text": "A second entry, to show how the page fills up.", "meta": ["Material", "Print time", "File"] },
+    { "title": "Sensor case", "text": "A third entry.", "meta": ["Material", "Print time", "File"] }
+  ],
+  "projects": [
+    { "title": "A hands-on project", "text": "What you set out to make, the photos along the way, and what you'd tell someone trying it.", "meta": ["Date", "Parts list"] },
+    { "title": "Another project", "text": "A second entry, to show how the page fills up.", "meta": ["Date", "Parts list"] }
+  ]
+}

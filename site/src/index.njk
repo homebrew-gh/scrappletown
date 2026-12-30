@@ -2,47 +2,77 @@
 layout: base.njk
 title: Scrappletown
 ---
-<section class="intro">
-  <div class="wrap">
-    <h1>Hi, I'm {{ site.author }}. I build open-source software that keeps your life's records on hardware you own.</h1>
-    <p class="lede">Health, money, flights, home and memories, in apps that run on your own server and sign you in with your Nostr key. Here's what I'm working on and what's new.</p>
-  </div>
-</section>
-
-<div class="wrap home-cols">
-  <section class="feed" aria-labelledby="latest">
-    <div class="section-head">
-      <h2 id="latest">Latest</h2>
-      <a href="/feed.xml">Feed</a>
+<div class="wrap">
+  <section class="hero" aria-labelledby="hi">
+    <div class="hero-words">
+      <h1 id="hi">Welcome to {{ site.title }}. Here we believe in building in the open.</h1>
+      <p class="lede">Software where you own your information, hardware you can print and iterate on, and projects that you can do yourself with a little bit of elbow grease.</p>
+      <p class="actions"><a class="button" href="/home-lab/">See the home lab</a><a class="button ghost" href="/software/">Browse the software</a></p>
+      <ul class="lab-list" aria-label="What's in the cabinet">
+        <li data-m="start9"><a href="/home-lab/#machines">Start9 server</a><span>Runs the apps I build</span></li>
+        <li data-m="framework"><a href="/home-lab/#machines">Framework Desktop</a><span>Main workstation, and AI models at home</span></li>
+        <li data-m="mac"><a href="/home-lab/#machines">Mac mini</a><span>Builds and tests code for Apple devices</span></li>
+        <li data-m="assistant"><a href="/home-lab/#machines">Home Assistant</a><span>Looks after the sensors around the house</span></li>
+        <li data-m="storage"><a href="/home-lab/#machines">Network storage</a><span>Files, backups and the AI model library</span></li>
+        {%- if later %}
+        <li data-m="printer"><a href="/3d-printing/">3D printer</a><span>To come</span></li>
+        {%- endif %}
+      </ul>
     </div>
-    {%- for item in collections.stream | head(10) %}
-    {% include "stream-item.njk" %}
-    {%- endfor %}
-    {%- if collections.stream.length > 10 %}<p><a href="/blog/">Older posts and updates →</a></p>{% endif %}
+    <a class="rack hero-rack" href="/home-lab/" aria-label="See the home lab">{% include "rack.svg" %}</a>
   </section>
 
-  <aside class="working-on" aria-labelledby="working">
-    <div class="section-head">
-      <h2 id="working">Working on</h2>
-      <a href="/projects/">All</a>
-    </div>
-    {%- for g in groups %}
-    {%- set items = collections.projects | where("group", g.id) %}
-    {%- if items.length %}
-    <section class="wo-group">
-      <h3><a href="/{{ g.id }}/">{{ g.title }}</a></h3>
-      <ul>
-        {%- for p in items %}
-        <li>
-          <a href="{{ p.url }}">{{ p.data.title }}</a>
-          <span class="wo-status">{{ p.data.status }}</span>
-          <span class="wo-tagline">{{ p.data.tagline }}</span>
-        </li>
+  <section class="section" aria-labelledby="software">
+    <div class="section-head"><h2 id="software"><a href="/software/">Software</a></h2><a href="/software/">All the apps</a></div>
+    <div class="app front-app">
+      <dl class="shelf-list">
+        {%- for g in groups %}
+        {%- set items = collections.projects | where("group", g.id) %}
+        {%- if items.length %}
+        <div><dt><a href="/{{ g.id }}/">{{ g.title }}</a></dt><dd>{% for p in items %}<a href="{{ p.url }}" data-app="{{ p.fileSlug }}"{% if p.fileSlug == "cypherlog" %} class="on"{% endif %}>{{ p.data.title | replace(" for StartOS", "") }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+        {%- endif %}
         {%- endfor %}
-      </ul>
+      </dl>
+      {#- One picture per app, stacked. rack.js shows the one last pointed at. Apps without a screenshot show their highlights. #}
+      <div class="stage">
+        {%- for p in collections.projects %}
+        {%- set d = p.data %}
+        {%- set phone = null %}
+        {%- for s in d.screenshots %}{% if s.phone and not phone %}{% set phone = s %}{% endif %}{% endfor %}
+        <a class="{% if d.image %}app-shots{% if phone %} with-phone{% endif %}{% else %}stage-words{% endif %}{% if p.fileSlug == "cypherlog" %} on{% endif %}" href="{{ p.url }}" data-shot="{{ p.fileSlug }}" tabindex="-1">
+          {%- if d.image %}
+          <img src="{{ d.image }}" alt="{{ d.imageAlt }}">
+          {%- if phone %}<img class="app-phone" src="{{ phone.image }}" alt="{{ phone.alt }}">{% endif %}
+          {%- else %}
+          <strong>{{ d.title }}</strong>
+          <span>{{ d.tagline }}</span>
+          {%- for h in d.highlights %}<span class="point">{{ h }}</span>{% endfor %}
+          {%- endif %}
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  {%- if later %}
+  <div class="pair">
+    <section class="section" aria-labelledby="prints">
+      <div class="section-head"><h2 id="prints"><a href="/3d-printing/">3D printing</a></h2><a href="/3d-printing/">All prints</a></div>
+      {% set ex = examples.prints[0] %}{% include "example.njk" %}
     </section>
-    {%- endif %}
+    <section class="section" aria-labelledby="builds">
+      <div class="section-head"><h2 id="builds"><a href="/projects/">Projects</a></h2><a href="/projects/">All projects</a></div>
+      {% set ex = examples.projects[0] %}{% include "example.njk" %}
+    </section>
+  </div>
+  {%- endif %}
+
+  <section class="section feed" aria-labelledby="latest">
+    <div class="section-head"><h2 id="latest">Latest</h2><a href="/blog/">All posts and updates</a></div>
+    <div class="feed-cols">
+    {%- for item in collections.stream | head(4) %}
+    {% include "stream-item.njk" %}
     {%- endfor %}
-    <p class="wo-more"><a href="/suite/">How the apps fit together →</a></p>
-  </aside>
+    </div>
+  </section>
 </div>

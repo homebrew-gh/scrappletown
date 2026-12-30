@@ -20,6 +20,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} blog" href="/feed.xml">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/neurons.js" defer></script>
+  <script src="/assets/rack.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,12 +31,17 @@
         <span>{{ site.title }}</span>
       </a>
       <nav aria-label="Main">
-        {%- for g in groups %}
-        <a href="/{{ g.id }}/"{% if page.url == "/" + g.id + "/" or group == g.id %} aria-current="page"{% endif %}>{{ g.title }}</a>
-        {%- endfor %}
+        {%- set inSoftware = group or tagline and layout == "project.njk" or page.url in ["/software/", "/suite/", "/start9/", "/get-started/"] %}
+        {%- for g in groups %}{% if page.url == "/" + g.id + "/" %}{% set inSoftware = true %}{% endif %}{% endfor %}
+        <a href="/home-lab/"{% if page.url == "/home-lab/" %} aria-current="page"{% endif %}>Home lab</a>
+        <a href="/software/"{% if inSoftware %} aria-current="page"{% endif %}>Software</a>
+        {%- if later %}
+        <a href="/3d-printing/"{% if page.url == "/3d-printing/" %} aria-current="page"{% endif %}>3D printing</a>
+        <a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+        {%- endif %}
         <span class="nav-sep" aria-hidden="true"></span>
-        {%- for item in [["Start9", "/start9/"], ["Home lab", "/home-lab/"], ["Blog", "/blog/"], ["About", "/about/"]] %}
-        <a href="{{ item[1] }}"{% if page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+        {%- for item in [["Blog", "/blog/"], ["About", "/about/"]] %}
+        <a class="quiet" href="{{ item[1] }}"{% if page.url and page.url.startsWith(item[1]) %} aria-current="page"{% endif %}>{{ item[0] }}</a>
         {%- endfor %}
       </nav>
     </div>
