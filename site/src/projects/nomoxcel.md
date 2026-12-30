@@ -46,6 +46,7 @@ screenshots:
     caption: Purchases
     phone: true
 phoneSetup: true
+getStarted: true
 ---
 
 NoMoXcel replaces the spreadsheet many bitcoiners keep. It records what you bought, which coins

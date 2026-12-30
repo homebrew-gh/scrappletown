@@ -44,6 +44,7 @@ npm run check      # production build + broken-link check (what CI runs)
 | A project | `src/projects/<slug>.md` (front matter for the card, body for its page) |
 | Categories (Health, Finance, …), their order and blurbs; each gets a page and a nav link | `src/_data/groups.jsonon` |
 | About page (intro, skills, optional experience and education) | `src/_data/about.json` |
+| Get started page (`getStarted: true` on a project links to it) | `src/get-started.md` |
 | Start9 phone setup guide (`phoneSetup: true` on a project links to it) | `src/start9.md` |
 | Home lab page; its rack drawing and notes | `src/home-lab.md`; `src/_includes/rack.svg` and `home-lab.njk` |
 | Home page | `src/index.njk` |

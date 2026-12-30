@@ -45,7 +45,11 @@ layout: base.njk
   </section>
   {%- endif %}
 
-  {%- if phoneSetup %}
+  {%- if getStarted %}
+  <aside class="callout">
+    <p><strong>New here?</strong> Install it on a server you own, create your account and connect your phone. <a href="/get-started/">Get started →</a></p>
+  </aside>
+  {%- elif phoneSetup %}
   <aside class="callout">
     <p><strong>Using it with a Start9 server?</strong> Your phone needs to trust the server's certificate and be able to reach it. <a href="/start9/">Connect your phone to your Start9 server →</a></p>
   </aside>

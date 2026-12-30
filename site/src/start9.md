@@ -25,6 +25,8 @@ before an app can sign in:
 Do them in that order, starting on your home Wi-Fi. The steps are for StartOS 0.4. Start9's own
 docs are linked in each section, and they win if a menu has moved since this was written.
 
+Haven't installed an app on the server yet? Begin with [Get started](/get-started/).
+
 <h2 id="root-ca">1. Trust your server's root certificate</h2>
 
 Do this once on every phone or tablet that will use the apps.
@@ -122,7 +124,8 @@ Start9's guides: [Installing StartTunnel](https://docs.start9.com/start-tunnel/i
    grouped by gateway.
 2. Under your **StartTunnel** gateway, find the `https://` address marked **Private**, make sure it's
    turned on, and copy it. Leave the Public ones off: they open the service to the whole internet.
-3. Paste it into the app as the server address and sign in.
+3. Paste it into the app as the server address and sign in. If the app has a **Scan the code** button,
+   click **QR** next to the address and scan that instead.
 
 The StartTunnel address works at home and away for as long as the tunnel is on. A `.local` address is
 best kept for home Wi-Fi, because many phones can't look those names up over a VPN.
