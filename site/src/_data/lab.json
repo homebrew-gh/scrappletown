@@ -13,7 +13,7 @@
     "machines": [
       { "id": "framework", "name": "Framework Desktop", "short": "Main workstation, and AI models at home", "text": "The main workstation, and the machine for running AI models at home. It has 128 GB of memory, which is what large models need most." },
       { "id": "mac", "name": "Mac mini", "short": "Builds and tests code for Apple devices", "text": "Builds and tests code for Apple devices. It stays in the cabinet and works without anyone sitting at it." },
-      { "id": "start9", "name": "Start9 Server Pure", "short": "Runs the apps I build", "text": "Already runs the apps I build: [ERV](/projects/erv/), [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/), [Cypher Log](/projects/cypherlog/), [Plop](/projects/plop/), [TailWatcher](https://tailwatcher.org), and the [Mealie](/projects/mealie-startos/) server behind [YesChef](/projects/yeschef/). Its system is StartOS. If you're new to it, I wrote a [guide to connecting your phone](/start9/)." }
+      { "id": "start9", "name": "Start9 Server Pure", "short": "Runs the apps I build", "text": "Already runs the apps I build: [ERV](/projects/erv/), [FiatLife](/projects/fiatlife/), [NoMoXcel](/projects/nomoxcel/), [Cypher Log](/projects/cypherlog/), [Plop](/projects/plop/), and the [Mealie](/projects/mealie-startos/) server behind [YesChef](/projects/yeschef/). Its system is StartOS. If you're new to it, I wrote a [guide to connecting your phone](/start9/)." }
     ]
   },
   {
