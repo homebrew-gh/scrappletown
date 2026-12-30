@@ -4,22 +4,20 @@ title: Scrappletown
 ---
 <div class="wrap">
   <section class="hero" aria-labelledby="hi">
-    <div class="hero-words">
-      <h1 id="hi">Welcome to {{ site.title }}. Here we believe in building in the open.</h1>
-      <p class="lede">Software where you own your information, hardware you can print and iterate on, and projects that you can do yourself with a little bit of elbow grease.</p>
-      <p class="actions"><a class="button" href="/home-lab/">See the home lab</a><a class="button ghost" href="/software/">Browse the software</a></p>
-      <ul class="lab-list" aria-label="What's in the cabinet">
-        <li data-m="start9"><a href="/home-lab/#machines">Start9 server</a><span>Runs the apps I build</span></li>
-        <li data-m="framework"><a href="/home-lab/#machines">Framework Desktop</a><span>Main workstation, and AI models at home</span></li>
-        <li data-m="mac"><a href="/home-lab/#machines">Mac mini</a><span>Builds and tests code for Apple devices</span></li>
-        <li data-m="assistant"><a href="/home-lab/#machines">Home Assistant</a><span>Looks after the sensors around the house</span></li>
-        <li data-m="storage"><a href="/home-lab/#machines">Network storage</a><span>Files, backups and the AI model library</span></li>
-        {%- if later %}
-        <li data-m="printer"><a href="/3d-printing/">3D printer</a><span>To come</span></li>
-        {%- endif %}
-      </ul>
-    </div>
-    <a class="rack hero-rack" href="/home-lab/" aria-label="See the home lab">{% include "rack.svg" %}</a>
+    <h1 id="hi">Welcome to {{ site.title }}. Here we believe in building in the open.</h1>
+    <p class="lede">Software where you own your information, hardware you can print and iterate on, and projects that you can do yourself with a little bit of elbow grease.</p>
+  </section>
+
+  <section class="section" aria-labelledby="lab">
+    <div class="section-head"><h2 id="lab"><a href="/home-lab/">Home lab</a></h2><a href="/home-lab/">See inside the cabinet</a></div>
+    <ul class="lab-strip">
+      {%- for part in lab %}{% for m in part.machines %}{% if m.id in ["start9", "framework", "mac", "assistant", "storage"] %}
+      <li><a href="/home-lab/#{{ m.id }}">{{ m.name }}</a><span>{{ m.short }}</span></li>
+      {%- endif %}{% endfor %}{% endfor %}
+      {%- if later %}
+      <li><a href="/home-lab/#printer">3D printer</a><span>To come</span></li>
+      {%- endif %}
+    </ul>
   </section>
 
   <section class="section" aria-labelledby="software">

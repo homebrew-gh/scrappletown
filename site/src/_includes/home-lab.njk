@@ -1,27 +1,39 @@
 ---
 layout: base.njk
 ---
-<article class="wrap narrow guide">
+<article class="wrap guide lab-page">
   <header class="page-head">
     <h1>{{ title }}</h1>
     <p class="lede">{{ tagline }}</p>
   </header>
 
-  <figure class="rack">
-    {% include "rack.svg" %}
-    <figcaption>
-      <dl>
-        <div><dt>Top</dt><dd>The network gear sits together, so the cables between it stay short. Cables from around the house land on the patch panel.</dd></div>
-        <div><dt>Middle</dt><dd>The computers share a shelf. The Framework stands upright with open space around it so air can move.</dd></div>
-        <div><dt>Bottom</dt><dd>Storage is the heaviest part, so it goes lowest.</dd></div>
-      </dl>
-      <p>The numbers are rack units. Each is 1¾ inches tall.</p>
-    </figcaption>
-  </figure>
-
-  {%- if later %}
-  <aside class="callout"><p><strong>3D printer, to come.</strong> Once there is one, it gets its place in the drawing and its own entry under the machines below. What it makes goes in <a href="/3d-printing/">3D printing</a>.</p></aside>
-  {%- endif %}
+  {#- The cabinet and its machines (_data/lab.json). rack.js lights up the matching pair and keeps the last one lit. #}
+  <div class="lab" id="machines">
+    <figure class="rack">
+      {% include "rack.svg" %}
+      <figcaption>Point at a machine to light up its notes, or click to jump to them. The numbers are rack units, each 1¾ inches tall.</figcaption>
+    </figure>
+    <div class="lab-notes">
+      {%- for part in lab %}
+      <section>
+        <h2>{{ part.title }}</h2>
+        {%- if part.note %}<p class="lab-note">{{ part.note }}</p>{% endif %}
+        {%- for m in part.machines %}
+        <div class="machine{% if m.id == "start9" %} on{% endif %}" id="{{ m.id }}" data-m="{{ m.id }}" tabindex="-1">
+          <h3>{{ m.name }}</h3>
+          <p>{{ m.text | inlineMarkdown | safe }}</p>
+        </div>
+        {%- endfor %}
+        {%- if later and loop.last %}
+        <div class="machine" id="printer" data-m="printer" tabindex="-1">
+          <h3>3D printer</h3>
+          <p>To come. What it makes will go in <a href="/3d-printing/">3D printing</a>.</p>
+        </div>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
 
   <div class="prose">
     {{ content | safe }}

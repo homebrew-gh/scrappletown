@@ -1,4 +1,5 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
+import markdownIt from "markdown-it";
 import { readFileSync } from "node:fs";
 
 const site = JSON.parse(readFileSync("./src/_data/site.json", "utf8"));
@@ -41,6 +42,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("readableDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   );
+  const markdown = markdownIt();
+  eleventyConfig.addFilter("inlineMarkdown", (text) => markdown.renderInline(text));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("head", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("where", (items, key, value) => items.filter((i) => i.data[key] === value));

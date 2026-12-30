@@ -23,7 +23,7 @@
   <rect class="have" x="34" y="41" width="298" height="24" rx="4"/><text x="183.0" y="57.5">Cable pass-through</text>
   <rect class="have" x="34" y="71" width="298" height="24" rx="4"/><text x="183.0" y="87.5">Second switch</text>
   <rect class="have" x="34" y="101" width="298" height="24" rx="4"/><text x="183.0" y="117.5">Patch panel</text></g>
-  <rect class="have" x="46" y="150" width="130" height="36" rx="4"/><text x="111.0" y="172.5">Router</text>
+  <g data-m="network"><rect class="have" x="46" y="150" width="130" height="36" rx="4"/><text x="111.0" y="172.5">Router</text></g>
   <g data-m="assistant"><rect class="have" x="200" y="150" width="120" height="36" rx="4"/><text x="260.0" y="172.5">Home Assistant</text></g>
   <path class="shelf" d="M26 187H340"/>
   <rect class="have" x="34" y="191" width="298" height="24" rx="4"/><text x="183.0" y="207.5">Power strip</text>
@@ -35,9 +35,9 @@
   <rect class="have" x="238" y="438" width="76" height="108" rx="4"/><text x="276.0" y="488">Backup</text><text x="276.0" y="505">drive</text></g>
   <path class="shelf" d="M26 547H340"/>
   {%- if later %}
-  <rect class="have" x="26" y="570" width="150" height="52" rx="4"/><text x="101" y="601">Battery backup</text>
+  <g data-m="battery"><rect class="have" x="26" y="570" width="150" height="52" rx="4"/><text x="101" y="601">Battery backup</text></g>
   <g data-m="printer"><rect class="soon" x="190" y="570" width="150" height="52" rx="4"/><text x="265" y="592">3D printer</text><text x="265" y="609">to come</text></g>
   {%- else %}
-  <rect class="have" x="80" y="570" width="206" height="52" rx="4"/><text x="183.0" y="592">Battery backup</text><text x="183.0" y="609">beside the cabinet</text>
+  <g data-m="battery"><rect class="have" x="80" y="570" width="206" height="52" rx="4"/><text x="183.0" y="592">Battery backup</text><text x="183.0" y="609">beside the cabinet</text></g>
   {%- endif %}
 </svg>
