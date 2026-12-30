@@ -1,6 +1,6 @@
 ---
 title: My home lab
-tagline: One 18U cabinet for the machines that build, run and store what I work on. It's still coming together, and this is the plan I'm building to.
+tagline: One 18U cabinet for the machines that build, run and store what I work on.
 ---
 
 <h2 id="choices">Why it's laid out this way</h2>

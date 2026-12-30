@@ -1,5 +1,5 @@
 {
   "layout": "home-lab.njk",
   "permalink": "/home-lab/",
-  "description": "The home server rack I'm putting together: what goes in it, what each machine is for, and why it's laid out that way."
+  "description": "My home server rack: what's in it, what each machine is for, and why it's laid out that way."
 }
