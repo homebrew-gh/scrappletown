@@ -271,6 +271,18 @@ nav .quiet[aria-current="page"] { color: var(--paper); }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
 
+@media (min-width: 1440px) {
+  .wrap { max-width: clamp(1040px, 78vw, 1440px); padding: 0 32px; }
+  .narrow { max-width: clamp(720px, 56vw, 900px); }
+  .lab-page .prose { max-width: clamp(720px, 56vw, 900px); }
+  .hero h1 { max-width: 22em; }
+  .lede { max-width: 48em; }
+  .lab { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 56px; }
+}
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+}
+
 @media (max-width: 860px) {
   .app { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
   .app.no-shot > .app-points li:first-child { border-top: 1px solid var(--line); }
