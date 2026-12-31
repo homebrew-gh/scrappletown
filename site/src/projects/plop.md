@@ -52,4 +52,6 @@ and let your agent pick it up when it's online — or leave finished reports wai
   for each app, and anything involving money or changes waits for your review in the target app.
 
 Plop works on its own or alongside the rest of [the homebrew suite](/suite/), using plain
-per-app base URLs to turn agent-returned paths into one-tap **Review in App** links.
+per-app base URLs to turn agent-returned paths into one-tap **Review in App** links. Ready to wire
+it up? Follow [Connect Hermes](/connect-hermes/) (or hand its
+[AI-agent playbook](/hermes-setup.md) straight to your coding agent).
