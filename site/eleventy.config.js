@@ -7,6 +7,7 @@ const site = JSON.parse(readFileSync("./src/_data/site.json", "utf8"));
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  eleventyConfig.ignores.add("src/static/**");
   // The editor at /admin/: its page and settings, plus Sveltia CMS itself (no source maps).
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.ignores.add("src/admin/**");

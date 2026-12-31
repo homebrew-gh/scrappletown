@@ -1,0 +1,5 @@
+{
+  "layout": "guide.njk",
+  "permalink": "/connect-hermes/",
+  "description": "Connect Hermes Agent on an always-on PC to your Start9 apps (Plop, FiatLife, CypherLog, ERV, Mealie) over Tailscale, plus an AI-agent setup playbook."
+}

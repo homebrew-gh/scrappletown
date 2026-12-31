@@ -31,7 +31,7 @@
         <span>{{ site.title }}</span>
       </a>
       <nav aria-label="Main">
-        {%- set inSoftware = group or tagline and layout == "project.njk" or page.url in ["/software/", "/suite/", "/start9/", "/get-started/"] %}
+        {%- set inSoftware = group or tagline and layout == "project.njk" or page.url in ["/software/", "/suite/", "/start9/", "/get-started/", "/connect-hermes/"] %}
         {%- for g in groups %}{% if page.url == "/" + g.id + "/" %}{% set inSoftware = true %}{% endif %}{% endfor %}
         <a href="/home-lab/"{% if page.url == "/home-lab/" %} aria-current="page"{% endif %}>Home lab</a>
         <a href="/software/"{% if inSoftware %} aria-current="page"{% endif %}>Software</a>
