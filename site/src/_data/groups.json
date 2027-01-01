@@ -23,5 +23,10 @@
     "id": "agents",
     "title": "Agents",
     "blurb": "Self-hosted bridges and tools for personal AI agents — with clear boundaries and zero keys to your other apps."
+  },
+  {
+    "id": "games",
+    "title": "Games",
+    "blurb": "Small arcade games built for Omarchy Game Vibes and playable right in your browser."
   }
 ]

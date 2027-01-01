@@ -102,6 +102,7 @@ collections:
           - { label: Home, value: home }
           - { label: Memories, value: memories }
           - { label: Agents, value: agents }
+          - { label: Games, value: games }
       - { name: order, label: Order, widget: number, value_type: int, default: 50, hint: Lower comes first within its category. }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: status, label: Status, widget: string, hint: "Released, In development, Planning, Coming soon…" }
